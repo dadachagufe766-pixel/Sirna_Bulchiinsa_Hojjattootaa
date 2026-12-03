@@ -1,0 +1,651 @@
+
+<!DOCTYPE html>
+<html lang="om">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bulchiinsa Hayyamaa Hojjettootaa</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 15px;
+            background: #f0f5f1;
+            font-family: Arial, sans-serif;
+            color: #263b30;
+        }
+
+        .leave-container {
+            max-width: 1100px;
+            margin: 20px auto;
+            padding: 25px;
+            background: #ffffff;
+            border-radius: 16px;
+            border: 1px solid #e0e9e2;
+            box-shadow: 0 5px 20px rgba(0, 60, 30, 0.08);
+        }
+
+        .leave-container h2 {
+            text-align: center;
+            color: #145c3b;
+            margin: 15px 0 25px;
+            font-size: 23px;
+        }
+
+        .leave-container h2:first-child {
+            background: linear-gradient(135deg, #145c3b, #218653);
+            color: white;
+            padding: 22px 12px;
+            border-radius: 12px;
+            border-bottom: 5px solid #d5ae43;
+        }
+
+        .leave-container label {
+            display: block;
+            margin-top: 17px;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #24543b;
+        }
+
+        .leave-container input,
+        .leave-container select,
+        .leave-container textarea {
+            width: 100%;
+            padding: 13px;
+            margin-top: 5px;
+            border: 1px solid #cbd9ce;
+            border-radius: 9px;
+            background: #fbfdfb;
+            font-size: 15px;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        .leave-container input:focus,
+        .leave-container select:focus,
+        .leave-container textarea:focus {
+            border-color: #218653;
+            box-shadow: 0 0 0 3px rgba(33, 134, 83, 0.12);
+            background: #ffffff;
+        }
+
+        .leave-container textarea {
+            resize: vertical;
+        }
+
+        .leave-container button {
+            margin-top: 8px;
+            padding: 11px 16px;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .leave-container button:active {
+            transform: scale(0.97);
+        }
+
+        .save-button,
+        .approve-button {
+            background: #176b45;
+        }
+
+        .save-button {
+            width: 100%;
+            margin-top: 22px !important;
+            padding: 14px !important;
+            font-size: 16px !important;
+            border-bottom: 4px solid #d5ae43 !important;
+        }
+
+        .save-button:hover,
+        .approve-button:hover {
+            background: #105335;
+        }
+
+        .reject-button {
+            background: #b52b2b;
+            margin-left: 5px;
+        }
+
+        .reject-button:hover {
+            background: #8f1e1e;
+        }
+
+        #leaveMessage {
+            margin-top: 18px;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: bold;
+            color: #176b45;
+            overflow-wrap: anywhere;
+        }
+
+        .leave-container hr {
+            border: none;
+            border-top: 1px solid #e1e9e3;
+            margin: 30px 0;
+        }
+
+        .table-area {
+            width: 100%;
+            overflow-x: auto;
+            border-radius: 10px;
+            border: 1px solid #e0e9e2;
+        }
+
+        .leave-table {
+            width: 100%;
+            min-width: 900px;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        .leave-table th,
+        .leave-table td {
+            border-bottom: 1px solid #e4ebe5;
+            padding: 12px 10px;
+            text-align: left;
+            vertical-align: middle;
+            font-size: 14px;
+        }
+
+        .leave-table th {
+            background: #176b45;
+            color: white;
+            white-space: nowrap;
+        }
+
+        .leave-table tbody tr:nth-child(even) {
+            background: #f5f9f6;
+        }
+
+        .leave-table tbody tr:hover {
+            background: #edf6ef;
+        }
+
+        .feedback-cell {
+            min-width: 180px;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 8px;
+            }
+
+            .leave-container {
+                margin: 8px auto;
+                padding: 14px;
+                border-radius: 12px;
+            }
+
+            .leave-container h2 {
+                font-size: 19px;
+            }
+
+            .leave-container h2:first-child {
+                padding: 18px 8px;
+            }
+
+            .leave-container input,
+            .leave-container select,
+            .leave-container textarea {
+                font-size: 14px;
+            }
+
+            .leave-table th,
+            .leave-table td {
+                padding: 10px 8px;
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="leave-container">
+
+    <h2>Bulchiinsa Hayyamaa Hojjettootaa</h2>
+
+    <form id="leaveForm">
+
+        <label>Hojjetaa</label>
+        <select id="employee_id" required>
+            <option value="">Hojjetaa filadhu</option>
+        </select>
+
+        <label>Gosa Hayyamaa</label>
+        <select id="leave_type" required>
+            <option value="">Gosa hayyamaa filadhu</option>
+            <option value="boqonnaa">Hayyama Boqonnaa</option>
+            <option value="dhukkuba">Hayyama Dhukkubaa</option>
+            <option value="biroo">Hayyama Biroo</option>
+        </select>
+
+        <label>Guyyaa Jalqabaa</label>
+        <input type="text" id="start_date"
+            placeholder="DD/MM/YYYY"
+            pattern="(0[1-9]|[12][0-9]|3[01])/(0[1-9]|1[0-2])/[0-9]{4}"
+            required>
+
+        <label>Guyyaa Xumuraa</label>
+        <input type="text" id="end_date"
+            placeholder="DD/MM/YYYY"
+            pattern="(0[1-9]|[12][0-9]|3[01])/(0[1-9]|1[0-2])/[0-9]{4}"
+            required>
+
+        <label>Sababa Hayyamaa</label>
+        <textarea id="reason" rows="3"
+            placeholder="Sababa hayyamaa barreessi..."></textarea>
+
+        <button type="submit" class="save-button">
+            Hayyama Galmeessi
+        </button>
+
+    </form>
+
+    <div id="leaveMessage"></div>
+
+    <hr>
+
+    <h2>Tarree Hayyama Hojjettootaa</h2>
+
+    <div class="table-area">
+        <table class="leave-table">
+            <thead>
+                <tr>
+                    <th>Lak.</th>
+                    <th>Maqaa Hojjetaa</th>
+                    <th>Gosa Hayyamaa</th>
+                    <th>Guyyaa Jalqabaa</th>
+                    <th>Guyyaa Xumuraa</th>
+                    <th>Sababa</th>
+                    <th>Haala</th>
+                    <th>Yaada HR</th>
+                </tr>
+            </thead>
+
+            <tbody id="leaveList">
+                <tr>
+                    <td colspan="8">Fe'aa jira...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+
+<script>
+const employeeSelect = document.getElementById("employee_id");
+const leaveForm = document.getElementById("leaveForm");
+const leaveMessage = document.getElementById("leaveMessage");
+const leaveList = document.getElementById("leaveList");
+
+let currentRole = "";
+
+// Mirga fayyadamaa mirkaneessuu
+async function checkPermission() {
+
+    const { data: { session }, error } =
+        await supabaseClient.auth.getSession();
+
+    if (error || !session) {
+        alert("Maaloo dura seeni.");
+        window.location.href = "login.html";
+        return false;
+    }
+
+    const { data: profile, error: profileError } =
+        await supabaseClient
+            .from("user_profiles")
+            .select("role")
+            .eq("id", session.user.id)
+            .single();
+
+    if (
+        profileError ||
+        !profile ||
+        !["admin", "hr"].includes(profile.role)
+    ) {
+        document.querySelector(".leave-container").innerHTML =
+            "<h2>Fuula kana fayyadamuuf hayyamni hin jiru.</h2>";
+        return false;
+    }
+
+    currentRole = profile.role;
+    return true;
+}
+
+// Guyyaa jijjiiruu
+function convertDate(dateText) {
+
+    const parts = dateText.split("/");
+
+    if (parts.length !== 3) return null;
+
+    const day = Number(parts[0]);
+    const month = Number(parts[1]);
+    const year = Number(parts[2]);
+
+    const date = new Date(year, month - 1, day);
+
+    if (
+        date.getFullYear() !== year ||
+        date.getMonth() + 1 !== month ||
+        date.getDate() !== day
+    ) {
+        return null;
+    }
+
+    return year + "-" +
+        String(month).padStart(2, "0") + "-" +
+        String(day).padStart(2, "0");
+}
+
+// Guyyaa agarsiisuu
+function formatDate(dateText) {
+
+    if (!dateText) return "-";
+
+    const parts = dateText.split("-");
+
+    if (parts.length !== 3) return dateText;
+
+    return parts[2] + "/" + parts[1] + "/" + parts[0];
+}
+
+// Hojjettoota fiduu
+async function loadEmployees() {
+
+    const { data, error } = await supabaseClient
+        .from("employees")
+        .select("id, full_name")
+        .order("full_name");
+
+    if (error) {
+        employeeSelect.innerHTML =
+            '<option value="">Hojjettoota fiduun hin danda’amne</option>';
+
+        leaveMessage.textContent =
+            "Dogoggora: " + error.message;
+        return;
+    }
+
+    employeeSelect.innerHTML =
+        '<option value="">Hojjetaa filadhu</option>';
+
+    data.forEach(employee => {
+
+        const option = document.createElement("option");
+        option.value = employee.id;
+        option.textContent = employee.full_name;
+
+        employeeSelect.appendChild(option);
+    });
+}
+
+// Tarree hayyamaa fiduu
+async function loadLeaves() {
+
+    const { data, error } = await supabaseClient
+        .from("leaves")
+        .select(`
+            id,
+            employee_id,
+            leave_type,
+            start_date,
+            end_date,
+            reason,
+            status,
+            hr_feedback,
+            employees(full_name)
+        `)
+        .order("created_at", { ascending: false });
+
+    if (error) {
+        leaveList.innerHTML =
+            "<tr><td colspan='8'>Dogoggora: " +
+            error.message + "</td></tr>";
+        return;
+    }
+
+    leaveList.innerHTML = "";
+
+    if (!data || data.length === 0) {
+        leaveList.innerHTML =
+            "<tr><td colspan='8'>Galmeen hayyamaa hin jiru.</td></tr>";
+        return;
+    }
+
+    data.forEach((leave, index) => {
+
+        const row = document.createElement("tr");
+
+        const employeeName =
+            leave.employees?.full_name || "Hin beekamne";
+
+        const typeNames = {
+            boqonnaa: "Hayyama Boqonnaa",
+            dhukkuba: "Hayyama Dhukkubaa",
+            biroo: "Hayyama Biroo"
+        };
+
+        const statusNames = {
+            eegaa: "Eegaa jira",
+            raggaasifame: "Raggaasifame",
+            didee: "Didee"
+        };
+
+        const values = [
+            index + 1,
+            employeeName,
+            typeNames[leave.leave_type] || leave.leave_type,
+            formatDate(leave.start_date),
+            formatDate(leave.end_date),
+            leave.reason || "-",
+            statusNames[leave.status] || leave.status
+        ];
+
+        values.forEach(value => {
+            const cell = document.createElement("td");
+            cell.textContent = value;
+            row.appendChild(cell);
+        });
+
+        // Yaada HR fi murtii
+        const feedbackCell = document.createElement("td");
+        feedbackCell.className = "feedback-cell";
+
+        if (currentRole === "hr" && leave.status === "eegaa") {
+
+            const approveButton = document.createElement("button");
+            approveButton.textContent = "Raggaasisi";
+            approveButton.className = "approve-button";
+            approveButton.dataset.id = leave.id;
+            approveButton.dataset.status = "raggaasifame";
+
+            const rejectButton = document.createElement("button");
+            rejectButton.textContent = "Didi";
+            rejectButton.className = "reject-button";
+            rejectButton.dataset.id = leave.id;
+            rejectButton.dataset.status = "didee";
+
+            feedbackCell.appendChild(approveButton);
+            feedbackCell.appendChild(rejectButton);
+
+        } else if (leave.status === "raggaasifame" ||
+                   leave.status === "didee") {
+
+            feedbackCell.textContent =
+                leave.hr_feedback || "HR yaada hin barreessine.";
+
+        } else if (currentRole === "admin") {
+
+            feedbackCell.textContent =
+                "HR qofa murtii kenna.";
+
+        } else {
+
+            feedbackCell.textContent = "-";
+        }
+
+        row.appendChild(feedbackCell);
+        leaveList.appendChild(row);
+    });
+}
+
+// Murtii HR fi yaada isaa kuusuu
+leaveList.addEventListener("click", async function(event) {
+
+    const button = event.target.closest("button");
+
+    if (!button) return;
+
+    if (currentRole !== "hr") {
+        leaveMessage.textContent =
+            "HR qofti hayyama raggaasisuu ykn diduu danda'a.";
+        return;
+    }
+
+    const leaveId = button.dataset.id;
+    const newStatus = button.dataset.status;
+
+    if (!leaveId ||
+        !["raggaasifame", "didee"].includes(newStatus)) {
+        return;
+    }
+
+    const feedback = prompt(
+        "Yaada kee hojjetaa kanaaf barreessi:"
+    );
+
+    if (feedback === null) return;
+
+    if (!feedback.trim()) {
+        alert("Maaloo yaada HR barreessi.");
+        return;
+    }
+
+    const confirmation = newStatus === "raggaasifame"
+        ? "Hayyama kana yaada kanaan raggaasisuu barbaaddaa?"
+        : "Hayyama kana yaada kanaan diduu barbaaddaa?";
+
+    if (!confirm(confirmation)) return;
+
+    button.disabled = true;
+
+    const { error } = await supabaseClient
+        .from("leaves")
+        .update({
+            status: newStatus,
+            hr_feedback: feedback.trim()
+        })
+        .eq("id", leaveId);
+
+    if (error) {
+
+        leaveMessage.textContent =
+            "Murtiin hin milkoofne: " + error.message;
+
+        button.disabled = false;
+        return;
+    }
+
+    leaveMessage.textContent =
+        newStatus === "raggaasifame"
+            ? "Hayyamni raggaasifameera; yaadni HR kuufameera!"
+            : "Hayyamni didameera; yaadni HR kuufameera!";
+
+    await loadLeaves();
+});
+
+// Hayyama galmeessuu
+leaveForm.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const employee_id = employeeSelect.value;
+
+    const leave_type =
+        document.getElementById("leave_type").value;
+
+    const start_date = convertDate(
+        document.getElementById("start_date").value.trim()
+    );
+
+    const end_date = convertDate(
+        document.getElementById("end_date").value.trim()
+    );
+
+    const reason =
+        document.getElementById("reason").value.trim();
+
+    if (!start_date || !end_date) {
+        leaveMessage.textContent =
+            "Maaloo guyyaa sirrii bifa DD/MM/YYYY galchi.";
+        return;
+    }
+
+    if (end_date < start_date) {
+        leaveMessage.textContent =
+            "Guyyaan xumuraa guyyaa jalqabaa dura ta'uu hin danda'u.";
+        return;
+    }
+
+    leaveMessage.textContent = "Galmeessaa jira...";
+
+    const { error } = await supabaseClient
+        .from("leaves")
+        .insert([{
+            employee_id,
+            leave_type,
+            start_date,
+            end_date,
+            reason
+        }]);
+
+    if (error) {
+        leaveMessage.textContent =
+            "Galmeen hin milkoofne: " + error.message;
+        return;
+    }
+
+    leaveMessage.textContent =
+        "Hayyamni milkaa'inaan galmaa'e!";
+
+    leaveForm.reset();
+    await loadLeaves();
+});
+
+// Fuula jalqabsiisuu
+async function startPage() {
+
+    const allowed = await checkPermission();
+
+    if (!allowed) return;
+
+    await loadEmployees();
+    await loadLeaves();
+}
+
+startPage();
+</script>
+
+</body>
+</html>

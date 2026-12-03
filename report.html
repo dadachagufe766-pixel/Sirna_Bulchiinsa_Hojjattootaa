@@ -1,0 +1,714 @@
+
+<!DOCTYPE html>
+<html lang="om">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gabaasa Ji'aa Hojjettootaa</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #f1f7f3;
+            font-family: Arial, sans-serif;
+            color: #26352c;
+        }
+
+        .report-container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 15px;
+        }
+
+        .report-header {
+            background: linear-gradient(135deg, #075b38, #138653);
+            color: white;
+            text-align: center;
+            padding: 28px 15px;
+            border-radius: 16px;
+            border-bottom: 5px solid #d6ad45;
+            box-shadow: 0 5px 15px #0002;
+            margin-bottom: 20px;
+        }
+
+        .report-header h2 {
+            margin: 0 0 10px;
+            font-size: 23px;
+        }
+
+        .report-header h3 {
+            margin: 0;
+            font-size: 16px;
+            font-weight: normal;
+            color: #e3f4e9;
+        }
+
+        .report-card {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 15px;
+            border: 1px solid #e2eee6;
+            box-shadow: 0 3px 13px #174d3020;
+        }
+
+        .report-card h3 {
+            color: #08623b;
+            border-left: 5px solid #d6ad45;
+            padding: 8px 12px;
+            background: #f3f8f4;
+            border-radius: 5px;
+            margin-top: 0;
+        }
+
+        .back-button {
+            background: #075b38;
+            color: white;
+            padding: 12px 18px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .report-controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: end;
+            gap: 14px;
+            margin: 15px 0 5px;
+        }
+
+        .report-controls label {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            font-weight: bold;
+            color: #315b42;
+            flex: 1;
+            min-width: 150px;
+            font-size: 14px;
+        }
+
+        .report-controls select,
+        .report-controls input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbded1;
+            border-radius: 8px;
+            background: #fbfdfb;
+            font-size: 15px;
+        }
+
+        .report-controls button {
+            padding: 13px 17px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .view-button {
+            background: #087b48;
+            color: white;
+        }
+
+        .print-button {
+            background: #d6ad45;
+            color: #26352c;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            margin-top: 15px;
+            border-radius: 9px;
+        }
+
+        #reportTable {
+            width: 100%;
+            min-width: 950px;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        #reportTable th,
+        #reportTable td {
+            border: 1px solid #e0e9e2;
+            padding: 12px 10px;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        #reportTable th {
+            background: #09643d;
+            color: white;
+        }
+
+        #reportTable tr:nth-child(even) {
+            background: #f3f8f4;
+        }
+
+        #reportTable tr:hover {
+            background: #e9f5ec;
+        }
+
+        #reportMessage {
+            margin: 12px 0;
+            font-weight: bold;
+            padding: 10px;
+            border-radius: 7px;
+            overflow-wrap: anywhere;
+        }
+
+        .report-footer {
+            text-align: center;
+            color: #55715f;
+            font-size: 12px;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 600px) {
+            .report-container {
+                padding: 10px;
+                margin: 10px auto;
+            }
+
+            .report-header {
+                padding: 22px 12px;
+            }
+
+            .report-header h2 {
+                font-size: 19px;
+            }
+
+            .report-header h3 {
+                font-size: 14px;
+            }
+
+            .report-card {
+                padding: 14px;
+            }
+
+            .report-controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .report-controls label {
+                width: 100%;
+            }
+
+            .report-controls button {
+                width: 100%;
+            }
+        }
+
+        @media print {
+            body {
+                background: white;
+                color: black;
+            }
+
+            .report-container {
+                max-width: 100%;
+                margin: 0;
+                padding: 0;
+            }
+
+            .report-controls,
+            .back-button,
+            #reportMessage {
+                display: none !important;
+            }
+
+            .report-header {
+                background: white !important;
+                color: black !important;
+                border: 2px solid black;
+                box-shadow: none;
+                padding: 12px;
+                margin-bottom: 10px;
+            }
+
+            .report-header h3 {
+                color: black;
+            }
+
+            .report-card {
+                box-shadow: none;
+                border: none;
+                padding: 0;
+            }
+
+            .report-card h3 {
+                background: white;
+                color: black;
+                border-left: 3px solid black;
+            }
+
+            .table-wrapper {
+                overflow: visible;
+            }
+
+            #reportTable {
+                min-width: 100%;
+                font-size: 9px;
+            }
+
+            #reportTable th,
+            #reportTable td {
+                padding: 5px 3px;
+                font-size: 9px;
+                color: black;
+                border: 1px solid black;
+            }
+
+            #reportTable th {
+                background: #e5e5e5 !important;
+            }
+
+            #reportTable tr:nth-child(even) {
+                background: white;
+            }
+
+            .report-footer {
+                color: black;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="report-container">
+
+    <div class="report-header">
+        <h2>GABAASA JI'AA HOJJATTOOTAA</h2>
+        <h3>Waajjira Karooraa fi Maallaqaa Magaalaa Shaakkisoo</h3>
+    </div>
+
+    <button class="back-button" onclick="location.href='dashboard.html'">
+        Gara Daashboordii Deebi'i
+    </button>
+
+    <div class="report-card">
+
+        <h3>Filannoo Gabaasaa</h3>
+
+        <div class="report-controls">
+
+            <label>
+                Bara Itoophiyaa
+                <input type="number" id="reportYear" min="1900" max="2100">
+            </label>
+
+            <label>
+                Ji'a Itoophiyaa
+                <select id="reportMonth">
+                    <option value="1">Fulbaana</option>
+                    <option value="2">Onkololeessa</option>
+                    <option value="3">Sadaasa</option>
+                    <option value="4">Muddee</option>
+                    <option value="5">Amajjii</option>
+                    <option value="6">Guraandhala</option>
+                    <option value="7">Bitooteessa</option>
+                    <option value="8">Ebla</option>
+                    <option value="9">Caamsaa</option>
+                    <option value="10">Waxabajjii</option>
+                    <option value="11">Adooleessa</option>
+                    <option value="12">Hagayya</option>
+                    <option value="13">Pagume</option>
+                </select>
+            </label>
+
+            <button class="view-button" onclick="loadMonthlyReport()">
+                Gabaasa Ilaali
+            </button>
+
+            <button class="print-button" onclick="window.print()">
+                Maxxansi / PDF Kuusi
+            </button>
+
+        </div>
+
+        <p id="reportMessage"></p>
+
+    </div>
+
+    <div class="report-card">
+
+        <h3>Gabaasa Hojjettootaa</h3>
+
+        <div class="table-wrapper">
+            <table id="reportTable">
+                <thead>
+                    <tr>
+                        <th>Lakk</th>
+                        <th>Maqaa Hojjetaa</th>
+                        <th>Saala</th>
+                        <th>Baay'ina Guyyaa Argamee</th>
+                        <th>Guyyaa Hayyama Malee Hafe</th>
+                        <th>Guyyaa Hayyamaan Hafe</th>
+                        <th>Mindaa Ji'aa Kan Bu'uuraa</th>
+                    </tr>
+                </thead>
+
+                <tbody id="reportBody">
+                    <tr>
+                        <td colspan="7">Gabaasni hin fe'amne.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <div class="report-footer">
+        Sirna Bulchiinsa Hojjattootaa
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+<script src="ethiopian-calendar.js"></script>
+
+<script>
+
+let currentEmployees = [];
+
+function showMessage(message, color = "black") {
+    const element = document.getElementById("reportMessage");
+    element.textContent = message;
+    element.style.color = color;
+}
+
+function formatMoney(amount) {
+    return Number(amount).toLocaleString("en-US", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    }) + " Birr";
+}
+
+function addDays(dateString, numberOfDays) {
+    const date = new Date(dateString + "T00:00:00Z");
+    date.setUTCDate(date.getUTCDate() + numberOfDays);
+    return date.toISOString().slice(0, 10);
+}
+
+function getMonthRange(year, month) {
+
+    const startDate = ethiopianToGregorian(year, month, 1);
+
+    let nextYear = year;
+    let nextMonth = month + 1;
+
+    if (nextMonth > 13) {
+        nextMonth = 1;
+        nextYear++;
+    }
+
+    const nextMonthStart = ethiopianToGregorian(
+        nextYear,
+        nextMonth,
+        1
+    );
+
+    const endDate = addDays(nextMonthStart, -1);
+
+    return {
+        startDate,
+        endDate,
+        nextMonthStart
+    };
+}
+
+function getWeekdaysBetween(startDate, endDate) {
+
+    const dates = new Set();
+
+    let current = new Date(startDate + "T00:00:00Z");
+    const end = new Date(endDate + "T00:00:00Z");
+
+    while (current <= end) {
+
+        const day = current.getUTCDay();
+
+        if (day >= 1 && day <= 5) {
+            dates.add(current.toISOString().slice(0, 10));
+        }
+
+        current.setUTCDate(current.getUTCDate() + 1);
+    }
+
+    return dates;
+}
+
+async function checkPermission() {
+
+    const {
+        data: { user },
+        error
+    } = await supabaseClient.auth.getUser();
+
+    if (error || !user) {
+        alert("Maaloo sirna keessa seeni.");
+        location.href = "login.html";
+        return false;
+    }
+
+    const { data: profile, error: profileError } =
+        await supabaseClient
+            .from("user_profiles")
+            .select("role")
+            .eq("id", user.id)
+            .single();
+
+    if (profileError || !profile ||
+        !["admin", "hr"].includes(profile.role)) {
+
+        alert("Admin fi HR qofa gabaasa kana ilaaluu danda'u.");
+        location.href = "dashboard.html";
+        return false;
+    }
+
+    return true;
+}
+
+async function loadMonthlyReport() {
+
+    const year = Number(
+        document.getElementById("reportYear").value
+    );
+
+    const month = Number(
+        document.getElementById("reportMonth").value
+    );
+
+    const reportBody = document.getElementById("reportBody");
+
+    if (!Number.isInteger(year) || year < 1900 || year > 2100) {
+        showMessage("Maaloo bara sirrii galchi.", "red");
+        return;
+    }
+
+    try {
+
+        showMessage("Gabaasni fe'amaa jira...");
+        reportBody.innerHTML = "";
+
+        const range = getMonthRange(year, month);
+
+        const {
+            data: employees,
+            error: employeeError
+        } = await supabaseClient
+            .from("employees")
+            .select("id, full_name, gender")
+            .order("full_name");
+
+        if (employeeError) throw employeeError;
+
+        const {
+            data: attendance,
+            error: attendanceError
+        } = await supabaseClient
+            .from("attendance")
+            .select("employee_id, attendance_date, status")
+            .gte("attendance_date", range.startDate)
+            .lt("attendance_date", range.nextMonthStart);
+
+        if (attendanceError) throw attendanceError;
+
+        const {
+            data: leaves,
+            error: leaveError
+        } = await supabaseClient
+            .from("leaves")
+            .select("employee_id, start_date, end_date, status")
+            .eq("status", "raggaasifame")
+            .lte("start_date", range.endDate)
+            .gte("end_date", range.startDate);
+
+        if (leaveError) throw leaveError;
+
+        const {
+            data: salaries,
+            error: salaryError
+        } = await supabaseClient
+            .from("salaries")
+            .select("employee_id, basic_salary")
+            .eq("salary_year", year)
+            .eq("salary_month", month);
+
+        if (salaryError) throw salaryError;
+
+        const attendanceMap = new Map();
+        const leaveMap = new Map();
+        const salaryMap = new Map();
+
+        attendance.forEach(record => {
+
+            if (!attendanceMap.has(record.employee_id)) {
+                attendanceMap.set(record.employee_id, new Map());
+            }
+
+            attendanceMap.get(record.employee_id).set(
+                record.attendance_date,
+                record.status
+            );
+        });
+
+        leaves.forEach(leave => {
+
+            const start = leave.start_date > range.startDate
+                ? leave.start_date
+                : range.startDate;
+
+            const end = leave.end_date < range.endDate
+                ? leave.end_date
+                : range.endDate;
+
+            const weekdays = getWeekdaysBetween(start, end);
+
+            if (!leaveMap.has(leave.employee_id)) {
+                leaveMap.set(leave.employee_id, new Set());
+            }
+
+            weekdays.forEach(date => {
+                leaveMap.get(leave.employee_id).add(date);
+            });
+        });
+
+        salaries.forEach(salary => {
+            salaryMap.set(
+                salary.employee_id,
+                salary.basic_salary
+            );
+        });
+
+        employees.forEach((employee, index) => {
+
+            const employeeAttendance =
+                attendanceMap.get(employee.id) || new Map();
+
+            const employeeLeave =
+                leaveMap.get(employee.id) || new Set();
+
+            const workdays = getWeekdaysBetween(
+                range.startDate,
+                range.endDate
+            );
+
+            let attendedDays = 0;
+            let unauthorizedDays = 0;
+            let authorizedDays = 0;
+
+            workdays.forEach(date => {
+
+                const status = employeeAttendance.get(date);
+
+                if (status === "argame") {
+                    attendedDays++;
+                }
+
+                else if (employeeLeave.has(date)) {
+                    authorizedDays++;
+                }
+
+                else if (status === "hafe") {
+                    unauthorizedDays++;
+                }
+
+            });
+
+            const basicSalary = salaryMap.has(employee.id)
+                ? formatMoney(salaryMap.get(employee.id))
+                : "Hin galmoofne";
+
+            const row = document.createElement("tr");
+
+            const values = [
+                index + 1,
+                employee.full_name || "",
+                employee.gender || "",
+                attendedDays,
+                unauthorizedDays,
+                authorizedDays,
+                basicSalary
+            ];
+
+            values.forEach(value => {
+                const cell = document.createElement("td");
+                cell.textContent = value;
+                row.appendChild(cell);
+            });
+
+            reportBody.appendChild(row);
+        });
+
+        if (employees.length === 0) {
+            reportBody.innerHTML =
+                '<tr><td colspan="7">Hojjetaan hin jiru.</td></tr>';
+        }
+
+        showMessage(
+            "Gabaasni ji'aa milkaa'inaan fe'ameera.",
+            "green"
+        );
+
+    } catch (error) {
+
+        console.error("Report error:", error);
+
+        showMessage(
+            "Dogoggora: " + (error.message || "Gabaasa fe'uu hin dandeenye."),
+            "red"
+        );
+
+        reportBody.innerHTML =
+            '<tr><td colspan="7">Gabaasa fe'uun hin danda'amne.</td></tr>';
+
+    }
+}
+
+async function initializeReport() {
+
+    const allowed = await checkPermission();
+
+    if (!allowed) return;
+
+    try {
+
+        const today = new Date().toISOString().slice(0, 10);
+        const ethiopianToday = gregorianToEthiopian(today);
+
+        document.getElementById("reportYear").value =
+            ethiopianToday.year;
+
+        document.getElementById("reportMonth").value =
+            ethiopianToday.month;
+
+        await loadMonthlyReport();
+
+    } catch (error) {
+
+        console.error(error);
+        showMessage("Guyyaa Itoophiyaa murteessuun hin danda'amne.", "red");
+    }
+}
+
+initializeReport();
+
+</script>
+
+</body>
+</html>

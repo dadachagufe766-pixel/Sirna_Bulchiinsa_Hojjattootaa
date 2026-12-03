@@ -1,0 +1,555 @@
+
+<!DOCTYPE html>
+<html lang="om">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daashboordii Bulchiinsaa</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f0f4f2;
+            color: #26352d;
+        }
+
+        header {
+            background: linear-gradient(135deg, #064e3b, #16834a);
+            color: white;
+            text-align: center;
+            padding: 30px 15px;
+            border-bottom: 5px solid #d4af37;
+        }
+
+        header h1 {
+            margin: 5px 0;
+            font-size: 25px;
+            letter-spacing: 1px;
+        }
+
+        header h2 {
+            margin: 10px 0 0;
+            font-size: 17px;
+            font-weight: normal;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 25px auto;
+            padding: 0 15px;
+        }
+
+        .welcome {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .welcome-title {
+            color: #087443;
+            text-align: center;
+            font-size: 25px;
+            margin-top: 0;
+        }
+
+        .user-box {
+            background: #e7f5ed;
+            border-left: 5px solid #16834a;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            color: #075b36;
+            font-weight: bold;
+            overflow-wrap: anywhere;
+        }
+
+        .section-title {
+            color: #075b36;
+            border-bottom: 2px solid #dcebe2;
+            padding-bottom: 10px;
+            margin-top: 30px;
+        }
+
+        .dashboard-menu {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-top: 20px;
+        }
+
+        .card {
+            padding: 22px 12px;
+            border-radius: 14px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 5px 12px rgba(0,0,0,0.10);
+            transition: transform 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+        }
+
+        .card:nth-child(1) {
+            background: linear-gradient(135deg, #087443, #20a464);
+        }
+
+        .card:nth-child(2) {
+            background: linear-gradient(135deg, #1769aa, #3498db);
+        }
+
+        .card:nth-child(3) {
+            background: linear-gradient(135deg, #a33b83, #d65ba9);
+        }
+
+        .card h3 {
+            margin: 0;
+            font-size: 18px;
+        }
+
+        .card p:first-of-type {
+            font-size: 35px;
+            font-weight: bold;
+            margin: 12px 0 5px;
+        }
+
+        .card p:last-of-type {
+            margin-bottom: 0;
+        }
+
+        .service-menu {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .service-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 18px 15px;
+            background: #f7fbf8;
+            border: 1px solid #dcebe2;
+            border-radius: 12px;
+            color: #075b36;
+            text-decoration: none;
+            font-weight: bold;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.04);
+            transition: 0.2s;
+        }
+
+        .service-link:hover {
+            background: #e2f3e9;
+            border-color: #16834a;
+            transform: translateY(-2px);
+        }
+
+        .service-icon {
+            width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #d9f0e2;
+            border-radius: 10px;
+            font-size: 22px;
+            flex-shrink: 0;
+        }
+
+        .logout-area {
+            text-align: center;
+            margin-top: 35px;
+        }
+
+        .btn {
+            background: #b83232;
+            color: white;
+            border: none;
+            padding: 13px 35px;
+            border-radius: 9px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #922525;
+        }
+
+        #dashboardMessage {
+            text-align: center;
+            color: #b83232;
+            overflow-wrap: anywhere;
+        }
+
+        footer {
+            background: #064e3b;
+            color: white;
+            text-align: center;
+            padding: 18px 10px;
+            margin-top: 35px;
+        }
+
+        @media (max-width: 650px) {
+            header h1 {
+                font-size: 20px;
+            }
+
+            header h2 {
+                font-size: 14px;
+            }
+
+            .welcome {
+                padding: 17px;
+            }
+
+            .dashboard-menu {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .service-menu {
+                grid-template-columns: 1fr;
+            }
+
+            .welcome-title {
+                font-size: 21px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>SIRNA BULCHIINSA HOJJATTOOTAA</h1>
+    <h2>WAAJJIRA KAROORAA FI MAALLAQAA MAGAALA SHAAKKISOO</h2>
+</header>
+
+<main>
+    <section class="welcome">
+
+        <h2 class="welcome-title">
+            Daashboordii Bulchiinsaa
+        </h2>
+
+        <div class="user-box">
+            <p id="userInfo">
+                Odeeffannoo fayyadamaa fe'aa jira...
+            </p>
+        </div>
+
+        <h3 class="section-title">
+            Bulchiinsa Hojjattootaa
+        </h3>
+
+        <div class="dashboard-menu">
+
+            <div class="card">
+                <h3>Hojjattoota Waliigalaa</h3>
+                <p id="totalEmployees">0</p>
+                <p>Hojjattoota galmaa'an</p>
+            </div>
+
+            <div class="card">
+                <h3>Dhiira</h3>
+                <p id="maleEmployees">0</p>
+                <p>Hojjattoota dhiiraa</p>
+            </div>
+
+            <div class="card">
+                <h3>Dubartii</h3>
+                <p id="femaleEmployees">0</p>
+                <p>Hojjattoota dubartii</p>
+            </div>
+
+        </div>
+
+        <h3 class="section-title">
+            Tajaajiloota Bulchiinsaa
+        </h3>
+
+        <div class="service-menu">
+
+            <a href="employee.html" class="service-link">
+                <span class="service-icon">📝</span>
+                <span>Galmee Hojjattootaa</span>
+            </a>
+
+            <a href="employees.html" class="service-link">
+                <span class="service-icon">👥</span>
+                <span>Tarree Hojjattootaa</span>
+            </a>
+
+            <a href="attendance.html" class="service-link">
+                <span class="service-icon">📅</span>
+                <span>Galmee Argama Hojii</span>
+            </a>
+
+            <a href="leave.html" class="service-link">
+                <span class="service-icon">🏖️</span>
+                <span>Bulchiinsa Boqonnaa</span>
+            </a>
+
+            <a href="salary.html" class="service-link">
+                <span class="service-icon">💰</span>
+                <span>Bulchiinsa Mindaa</span>
+            </a>
+
+            <a href="report.html" class="service-link">
+                <span class="service-icon">📊</span>
+                <span>Gabaasa Hojjattootaa</span>
+            </a>
+
+            <a href="users.html" class="service-link">
+                <span class="service-icon">🔐</span>
+                <span>Bulchiinsa Fayyadamtootaa</span>
+            </a>
+
+        </div>
+
+
+<details style="margin-top:25px;">
+
+    <summary style="
+        background:#e7f5ed;
+        color:#075b36;
+        padding:16px;
+        border-left:5px solid #d4af37;
+        border-radius:9px;
+        font-weight:bold;
+        cursor:pointer;
+    ">
+        🔐 Jijjiirraa Jecha Darbii
+    </summary>
+
+    <div class="user-box" style="margin-top:12px;">
+
+        <form id="changePasswordForm">
+
+            <label for="currentPassword">Jecha Darbii Ammaa</label>
+            <input type="password" id="currentPassword"
+                placeholder="Jecha darbii ammaa galchi"
+                required style="width:100%; padding:13px; margin:8px 0;">
+
+            <label for="newPassword">Jecha Darbii Haaraa</label>
+            <input type="password" id="newPassword"
+                placeholder="Jecha darbii haaraa galchi"
+                required minlength="8"
+                style="width:100%; padding:13px; margin:8px 0;">
+
+            <label for="confirmPassword">Jecha Darbii Haaraa Mirkaneessi</label>
+            <input type="password" id="confirmPassword"
+                placeholder="Jecha darbii haaraa irra deebi'i"
+                required minlength="8"
+                style="width:100%; padding:13px; margin:8px 0;">
+
+            <button type="submit" class="btn"
+                style="background:#087443; margin-top:12px;">
+                Jecha Darbii Jijjiiri
+            </button>
+
+            <p id="passwordMessage"></p>
+
+        </form>
+
+    </div>
+
+</details>
+
+
+        <div class="logout-area">
+            <button type="button" id="logoutButton" class="btn">
+                Ba'i
+            </button>
+        </div>
+
+        <p id="dashboardMessage"></p>
+
+    </section>
+</main>
+
+<footer>
+    <p>Waajjira Karooraa fi Maallaqaa Magaalaa Shaakkisoo</p>
+    <p>Sirna Bulchiinsa Hojjattootaa</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+
+<script>
+
+async function loadDashboard() {
+
+    const message = document.getElementById("dashboardMessage");
+
+    const {
+        data: sessionData,
+        error: sessionError
+    } = await supabaseClient.auth.getSession();
+
+    if (sessionError || !sessionData.session) {
+        window.location.href = "login.html";
+        return;
+    }
+
+    const user = sessionData.session.user;
+
+    const {
+        data: profile,
+        error: profileError
+    } = await supabaseClient
+        .from("user_profiles")
+        .select("full_name, role")
+        .eq("id", user.id)
+        .single();
+
+    if (profileError || !profile) {
+        message.textContent =
+            "Odeeffannoo fayyadamaa argachuun hin danda'amne: " +
+            (profileError?.message || "");
+        return;
+    }
+
+    document.getElementById("userInfo").textContent =
+        "Maqaa: " + profile.full_name +
+        " | Sadarkaa hojii: " + profile.role;
+
+    const {
+        data: employees,
+        error: employeeError
+    } = await supabaseClient
+        .from("employees")
+        .select("gender");
+
+    if (employeeError) {
+
+        console.error("Dogoggora hojjettootaa:", employeeError);
+
+        message.textContent =
+            "Odeeffannoo hojjettootaa argachuun hin danda'amne: " +
+            employeeError.message;
+
+        return;
+    }
+
+    if (employees) {
+
+        document.getElementById("totalEmployees").textContent =
+            employees.length;
+
+        document.getElementById("maleEmployees").textContent =
+            employees.filter(e => e.gender === "Dhiira").length;
+
+        document.getElementById("femaleEmployees").textContent =
+            employees.filter(e => e.gender === "Dubartii").length;
+    }
+}
+
+// Ba'uu
+document.getElementById("logoutButton")
+.addEventListener("click", async function() {
+
+    const { error } = await supabaseClient.auth.signOut();
+
+    if (error) {
+        document.getElementById("dashboardMessage").textContent =
+            "Ba'uun hin milkoofne: " + error.message;
+        return;
+    }
+
+    window.location.href = "login.html";
+});
+
+  
+// Jecha darbii jijjiiruu
+document.getElementById("changePasswordForm")
+.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const message = document.getElementById("passwordMessage");
+
+    const currentPassword =
+        document.getElementById("currentPassword").value;
+
+    const newPassword =
+        document.getElementById("newPassword").value;
+
+    const confirmPassword =
+        document.getElementById("confirmPassword").value;
+
+    message.textContent = "";
+
+    if (newPassword.length < 8) {
+        message.textContent =
+            "Jecha darbii haaraan yoo xiqqaate qubee 8 qabaachuu qaba.";
+        return;
+    }
+
+    if (newPassword !== confirmPassword) {
+        message.textContent =
+            "Jecha darbii haaraan wal hin simne.";
+        return;
+    }
+
+    if (currentPassword === newPassword) {
+        message.textContent =
+            "Jecha darbii haaraan kan duraa irraa adda ta'uu qaba.";
+        return;
+    }
+
+    const { data: sessionData, error: sessionError } =
+        await supabaseClient.auth.getSession();
+
+    if (sessionError || !sessionData.session) {
+        message.textContent = "Maaloo irra deebi'ii seeni.";
+        return;
+    }
+
+    const email = sessionData.session.user.email;
+
+    const { error: verifyError } =
+        await supabaseClient.auth.signInWithPassword({
+            email: email,
+            password: currentPassword
+        });
+
+    if (verifyError) {
+        message.textContent =
+            "Jecha darbii ammaa sirrii miti.";
+        return;
+    }
+
+    const { error: updateError } =
+        await supabaseClient.auth.updateUser({
+            password: newPassword
+        });
+
+    if (updateError) {
+        message.textContent =
+            "Jijjiirraan hin milkoofne: " + updateError.message;
+        return;
+    }
+
+    message.textContent =
+        "Jecha darbii haaraan milkaa'inaan jijjiirame!";
+
+    document.getElementById("changePasswordForm").reset();
+});
+
+// Daashboordii jalqabuu
+loadDashboard();
+
+</script>
+
+</body>
+</html>

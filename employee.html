@@ -1,0 +1,530 @@
+
+<!DOCTYPE html>
+<html lang="om">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Galmee Hojjattootaa</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#eaf5ef,#f7faf8,#dceee4);
+    color: #243b30;
+}
+
+.main-header {
+    background: linear-gradient(120deg,#075b3c,#07834f);
+    color: white;
+    text-align: center;
+    padding: 32px 12px;
+    border-bottom: 6px solid #e4c84b;
+    box-shadow: 0 4px 15px rgba(0,0,0,.15);
+}
+
+.main-header h1 {
+    font-size: 25px;
+    margin: 0 0 12px;
+}
+
+.main-header h2 {
+    font-size: 16px;
+    font-weight: normal;
+    margin: 0;
+    line-height: 1.5;
+}
+
+main {
+    width: 100%;
+    max-width: 850px;
+    margin: 35px auto;
+    padding: 0 15px;
+}
+
+.employee-card {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,70,40,.12);
+    border: 1px solid #e1eee6;
+}
+
+.employee-card h2 {
+    text-align: center;
+    color: #086441;
+    font-size: 26px;
+    margin-top: 5px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #718078;
+    margin-bottom: 25px;
+}
+
+.decoration {
+    width: 75px;
+    height: 5px;
+    background: #e4c84b;
+    border-radius: 10px;
+    margin: 0 auto 25px;
+}
+
+#employeeForm {
+    display: none;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+label {
+    display: block;
+    color: #175b40;
+    font-weight: bold;
+    margin-bottom: 8px;
+    font-size: 15px;
+}
+
+input, select {
+    width: 100%;
+    padding: 14px;
+    border: 2px solid #d5e5dc;
+    border-radius: 10px;
+    background: #fafffc;
+    font-size: 16px;
+    outline: none;
+    color: #243b30;
+}
+
+input:focus, select:focus {
+    border-color: #07834f;
+    background: white;
+    box-shadow: 0 0 0 3px rgba(7,131,79,.10);
+}
+
+.date-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr 1fr;
+    gap: 10px;
+}
+
+.form-section-title {
+    color: #087448;
+    font-size: 18px;
+    margin: 28px 0 18px;
+    padding-bottom: 9px;
+    border-bottom: 2px solid #e4eee8;
+}
+
+.submit-button {
+    width: 100%;
+    padding: 16px;
+    margin-top: 20px;
+    border: none;
+    border-radius: 11px;
+    background: linear-gradient(120deg,#087448,#0b9860);
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 5px 12px rgba(0,100,55,.2);
+}
+
+.submit-button:active {
+    transform: scale(.98);
+}
+
+#employeeMessage,
+#permissionMessage {
+    text-align: center;
+    font-weight: bold;
+    margin-top: 18px;
+    overflow-wrap: anywhere;
+}
+
+.back-link {
+    display: block;
+    text-align: center;
+    margin-top: 25px;
+    color: #087448;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+footer {
+    background: #075b43;
+    color: white;
+    text-align: center;
+    padding: 20px 10px;
+    margin-top: 45px;
+}
+
+@media(max-width:500px) {
+    .main-header h1 {
+        font-size: 20px;
+    }
+
+    .main-header h2 {
+        font-size: 14px;
+    }
+
+    .employee-card {
+        padding: 22px 16px;
+    }
+
+    .employee-card h2 {
+        font-size: 22px;
+    }
+
+    .date-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="main-header">
+    <h1>SIRNA BULCHIINSA HOJJATTOOTAA</h1>
+    <h2>WAAJJIRA KAROORAA FI MAALLAQAA MAGAALA SHAAKKISOO</h2>
+</header>
+
+<main>
+<section class="employee-card">
+
+    <h2>Galmee Hojjattootaa</h2>
+    <div class="decoration"></div>
+
+    <p class="subtitle">
+        Odeeffannoo hojjetaa haaraa galmeessi.
+    </p>
+
+    <form id="employeeForm">
+
+        <h3 class="form-section-title">Odeeffannoo Dhuunfaa</h3>
+
+        <div class="form-group">
+            <label for="full_name">Maqaa guutuu</label>
+            <input type="text" id="full_name"
+                placeholder="Maqaa guutuu galchi" required>
+        </div>
+
+        <div class="form-group">
+            <label for="gender">Saala</label>
+            <select id="gender" required>
+                <option value="">Saala filadhu</option>
+                <option value="Dhiira">Dhiira</option>
+                <option value="Dubartii">Dubartii</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="birth_year">Bara dhalootaa (Itoophiyaa)</label>
+            <input type="number" id="birth_year"
+                placeholder="Bara dhalootaa galchi"
+                min="1900" max="2100">
+        </div>
+
+        <h3 class="form-section-title">Odeeffannoo Barnootaa</h3>
+
+        <div class="form-group">
+            <label for="education_level">Sadarkaa barnootaa</label>
+            <select id="education_level">
+                <option value="">Sadarkaa barnootaa filadhu</option>
+                <option value="Kutaa 10">Kutaa 10</option>
+                <option value="Kutaa 12">Kutaa 12</option>
+                <option value="Certificate">Certificate</option>
+                <option value="Diploma">Diploma</option>
+                <option value="Degree">Degree</option>
+                <option value="Masters">Masters</option>
+                <option value="PhD">PhD</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="education_type">Gosa barnootaa</label>
+            <input type="text" id="education_type"
+                placeholder="Gosa barnootaa galchi">
+        </div>
+
+        <h3 class="form-section-title">Odeeffannoo Hojii</h3>
+
+        <div class="form-group">
+            <label>Guyyaa hojii jalqabee (Itoophiyaa)</label>
+
+            <div class="date-grid">
+                <select id="hire_day" required>
+                    <option value="">Guyyaa</option>
+                </select>
+
+                <select id="hire_month" required>
+                    <option value="">Ji'a</option>
+                </select>
+
+                <select id="hire_year" required>
+                    <option value="">Waggaa</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="employment_type">Gosa qacarrii</label>
+            <select id="employment_type">
+                <option value="">Gosa qacarrii filadhu</option>
+                <option value="Idilee">Idilee</option>
+                <option value="Kontiraataa">Kontiraataa</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="job_title">Gita hojii</label>
+            <input type="text" id="job_title"
+                placeholder="Gita hojii galchi">
+        </div>
+
+        <div class="form-group">
+            <label for="salary">Mindaa ji'aa</label>
+            <input type="number" id="salary"
+                placeholder="Mindaa ji'aa galchi"
+                min="0" step="0.01">
+        </div>
+
+        <div class="form-group">
+            <label for="phone">Lakkoofsa bilbilaa</label>
+            <input type="tel" id="phone"
+                placeholder="Lakkoofsa bilbilaa">
+        </div>
+
+        <button type="submit" class="submit-button">
+            Hojjetaa Galmeessi
+        </button>
+
+        <p id="employeeMessage"></p>
+
+    </form>
+
+    <p id="permissionMessage"></p>
+
+    <a href="dashboard.html" class="back-link">
+        ← Gara Daashboordii Deebi'i
+    </a>
+
+</section>
+</main>
+
+<footer>
+    Waajjira Karooraa fi Maallaqaa Magaala Shaakkisoo
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+<script src="ethiopian-calendar.js"></script>
+
+<script>
+const employeeForm = document.getElementById("employeeForm");
+const employeeMessage = document.getElementById("employeeMessage");
+const permissionMessage = document.getElementById("permissionMessage");
+
+const hireYear = document.getElementById("hire_year");
+const hireMonth = document.getElementById("hire_month");
+const hireDay = document.getElementById("hire_day");
+
+const MONTH_NAMES = [
+    "Fulbaana", "Onkololeessa", "Sadaasa",
+    "Muddee", "Amajjii", "Guraandhala",
+    "Bitooteessa", "Ebla", "Caamsaa",
+    "Waxabajjii", "Adooleessa", "Hagayya",
+    "Pagume"
+];
+
+// Waggaa Itoophiyaa
+for (let year = 1900; year <= 2100; year++) {
+    const option = document.createElement("option");
+    option.value = year;
+    option.textContent = year;
+    hireYear.appendChild(option);
+}
+
+// Ji'oota Itoophiyaa
+MONTH_NAMES.forEach(function(month, index) {
+    const option = document.createElement("option");
+    option.value = index + 1;
+    option.textContent = month;
+    hireMonth.appendChild(option);
+});
+
+// Guyyaa ji'aa
+function updateHireDays() {
+    const year = Number(hireYear.value);
+    const month = Number(hireMonth.value);
+
+    hireDay.innerHTML = '<option value="">Guyyaa</option>';
+
+    if (!year || !month) return;
+
+    const maxDay = month === 13
+        ? (year % 4 === 3 ? 6 : 5)
+        : 30;
+
+    for (let day = 1; day <= maxDay; day++) {
+        const option = document.createElement("option");
+        option.value = day;
+        option.textContent = day;
+        hireDay.appendChild(option);
+    }
+}
+
+hireYear.addEventListener("change", updateHireDays);
+hireMonth.addEventListener("change", updateHireDays);
+
+// Mirga Admin fi HR
+async function checkPermission() {
+    try {
+        const { data: sessionData, error: sessionError } =
+            await supabaseClient.auth.getSession();
+
+        if (sessionError || !sessionData.session) {
+            window.location.href = "login.html";
+            return false;
+        }
+
+        const user = sessionData.session.user;
+
+        const { data: profile, error } = await supabaseClient
+            .from("user_profiles")
+            .select("role")
+            .eq("id", user.id)
+            .single();
+
+        if (error) {
+            permissionMessage.textContent =
+                "Odeeffannoo fayyadamaa argachuun hin danda'amne: " +
+                error.message;
+            employeeForm.style.display = "none";
+            return false;
+        }
+
+        if (!profile ||
+            !["admin", "hr"].includes(profile.role)) {
+            permissionMessage.textContent =
+                "Admin fi HR qofa hojjettoota galmeessuu danda'u.";
+            employeeForm.style.display = "none";
+            return false;
+        }
+
+        employeeForm.style.display = "block";
+        permissionMessage.textContent = "";
+        return true;
+
+    } catch (error) {
+        permissionMessage.textContent =
+            "Dogoggorri uumame: " + error.message;
+        return false;
+    }
+}
+
+// Hojjetaa galmeessuu
+employeeForm.addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    employeeMessage.textContent = "Galmeessaa jira...";
+
+    const allowed = await checkPermission();
+    if (!allowed) return;
+
+    try {
+        const year = Number(hireYear.value);
+        const month = Number(hireMonth.value);
+        const day = Number(hireDay.value);
+
+        if (typeof validateEthiopianDate !== "function" ||
+            typeof ethiopianToGregorian !== "function") {
+            employeeMessage.textContent =
+                "Faayilli kaalaandarii Itoophiyaa sirnaan hin banamne.";
+            return;
+        }
+
+        if (!validateEthiopianDate(year, month, day)) {
+            employeeMessage.textContent =
+                "Maaloo guyyaa Itoophiyaa sirrii filadhu.";
+            return;
+        }
+
+        const convertedHireDate =
+            ethiopianToGregorian(year, month, day);
+
+        const employee = {
+            full_name:
+                document.getElementById("full_name").value.trim(),
+
+            gender:
+                document.getElementById("gender").value,
+
+            birth_year:
+                document.getElementById("birth_year").value
+                    ? Number(document.getElementById("birth_year").value)
+                    : null,
+
+            education_level:
+                document.getElementById("education_level").value,
+
+            education_type:
+                document.getElementById("education_type").value.trim(),
+
+            hire_date: convertedHireDate,
+
+            employment_type:
+                document.getElementById("employment_type").value,
+
+            job_title:
+                document.getElementById("job_title").value.trim(),
+
+            salary:
+                Number(document.getElementById("salary").value || 0),
+
+            phone:
+                document.getElementById("phone").value.trim()
+        };
+
+        const { error } = await supabaseClient
+            .from("employees")
+            .insert([employee]);
+
+        if (error) {
+            employeeMessage.textContent =
+                "Galmeen hin milkoofne: " + error.message;
+            return;
+        }
+
+        employeeMessage.textContent =
+            "Hojjetaan milkaa'inaan galmaa'e!";
+
+        employeeForm.reset();
+
+        hireDay.innerHTML =
+            '<option value="">Guyyaa</option>';
+
+    } catch (error) {
+        employeeMessage.textContent =
+            "Dogoggorri uumame: " + error.message;
+    }
+});
+
+// Fuula jalqabsiisuu
+checkPermission();
+</script>
+
+</body>
+</html>

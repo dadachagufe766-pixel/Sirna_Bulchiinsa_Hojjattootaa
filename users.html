@@ -1,0 +1,516 @@
+
+<!DOCTYPE html>
+<html lang="om">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bulchiinsa Fayyadamtootaa</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 15px;
+            background: #f0f5f1;
+            font-family: Arial, sans-serif;
+            color: #263b30;
+        }
+
+        .users-container {
+            max-width: 1100px;
+            margin: 20px auto;
+            padding: 15px;
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, #145c3b, #218653);
+            color: white;
+            padding: 25px 15px;
+            text-align: center;
+            border-radius: 15px;
+            border-bottom: 5px solid #d5ae43;
+            margin-bottom: 22px;
+            box-shadow: 0 5px 15px #0002;
+        }
+
+        .page-header h2 {
+            margin: 0;
+            font-size: 24px;
+        }
+
+        .users-box {
+            background: white;
+            padding: 23px;
+            margin-bottom: 22px;
+            border-radius: 14px;
+            border: 1px solid #e0e9e2;
+            box-shadow: 0 4px 15px rgba(0, 60, 30, 0.07);
+        }
+
+        .users-box h3 {
+            color: #176b45;
+            margin-top: 0;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #e6eee8;
+            font-size: 19px;
+        }
+
+        .users-box label {
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #24543b;
+        }
+
+        .users-box input,
+        .users-box select {
+            width: 100%;
+            padding: 13px;
+            margin: 5px 0 10px;
+            border: 1px solid #cbd9ce;
+            border-radius: 9px;
+            background: #fbfdfb;
+            font-size: 15px;
+            outline: none;
+        }
+
+        .users-box input:focus,
+        .users-box select:focus {
+            border-color: #218653;
+            box-shadow: 0 0 0 3px rgba(33, 134, 83, 0.12);
+        }
+
+        .users-box button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 15px;
+            background: #176b45;
+            color: white;
+            border: none;
+            border-radius: 9px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            border-bottom: 4px solid #d5ae43;
+        }
+
+        .users-box button:hover {
+            background: #105335;
+        }
+
+        .users-table {
+            width: 100%;
+            min-width: 550px;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        .users-table th,
+        .users-table td {
+            border-bottom: 1px solid #e2eae4;
+            padding: 13px 10px;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        .users-table th {
+            background: #176b45;
+            color: white;
+            white-space: nowrap;
+        }
+
+        .users-table tbody tr:nth-child(even) {
+            background: #f4f8f5;
+        }
+
+        .users-table tbody tr:hover {
+            background: #eaf4ed;
+        }
+
+        .table-scroll {
+            width: 100%;
+            overflow-x: auto;
+            border: 1px solid #e0e9e2;
+            border-radius: 10px;
+        }
+
+        #usersMessage {
+            margin: 15px 0;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: bold;
+            color: #176b45;
+            overflow-wrap: anywhere;
+        }
+
+        .back-button {
+            width: 100%;
+            padding: 14px;
+            background: #ffffff;
+            color: #176b45;
+            border: 2px solid #176b45;
+            border-radius: 9px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-bottom: 20px;
+        }
+
+        .back-button:hover {
+            background: #eaf4ed;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 8px;
+            }
+
+            .users-container {
+                margin: 8px auto;
+                padding: 5px;
+            }
+
+            .page-header {
+                padding: 20px 10px;
+            }
+
+            .page-header h2 {
+                font-size: 20px;
+            }
+
+            .users-box {
+                padding: 15px;
+                border-radius: 11px;
+            }
+
+            .users-box h3 {
+                font-size: 17px;
+            }
+
+            .users-box input,
+            .users-box select {
+                font-size: 14px;
+            }
+
+            .users-table th,
+            .users-table td {
+                padding: 10px 8px;
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="users-container">
+
+    <div class="page-header">
+        <h2>Bulchiinsa Fayyadamtootaa</h2>
+    </div>
+
+    <div class="users-box">
+
+        <h3>Fayyadamaa Haaraa Uumi</h3>
+
+        <form id="userForm">
+
+            <label>Maqaa Guutuu</label>
+            <input
+                type="text"
+                id="full_name"
+                required
+                placeholder="Maqaa guutuu galchi"
+            >
+
+            <label>Maqaa Seensaa</label>
+            <input
+                type="text"
+                id="username"
+                required
+                placeholder="Maqaa seensaa galchi"
+                pattern="[a-zA-Z0-9._-]+"
+                title="Qubee, lakkoofsa, tuqaa fi mallattoo - qofa fayyadami."
+            >
+
+            <label>Jecha Iccitii</label>
+            <input
+                type="password"
+                id="password"
+                minlength="6"
+                required
+                placeholder="Jecha iccitii galchi"
+            >
+
+            <label>Gahee Fayyadamaa</label>
+            <select id="role" required>
+                <option value="">Gahee filadhu</option>
+                <option value="admin">Admin</option>
+                <option value="hr">HR</option>
+                <option value="employee">Hojjetaa</option>
+            </select>
+
+            <button type="submit">
+                Fayyadamaa Uumi
+            </button>
+
+        </form>
+
+        <p id="usersMessage"></p>
+
+    </div>
+
+    <div class="users-box">
+
+        <h3>Tarree Fayyadamtootaa</h3>
+
+        <div class="table-scroll">
+            <table class="users-table">
+                <thead>
+                    <tr>
+                        <th>Lak.</th>
+                        <th>Maqaa Guutuu</th>
+                        <th>Maqaa Seensaa</th>
+                        <th>Gahee</th>
+                    </tr>
+                </thead>
+
+                <tbody id="usersList">
+                    <tr>
+                        <td colspan="4">
+                            Odeeffannoo fe'aa jira...
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <button class="back-button"
+        onclick="window.location.href='dashboard.html'">
+        Gara Daashboordiitti Deebi'i
+    </button>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+
+<script>
+
+let currentRole = "";
+
+const userForm = document.getElementById("userForm");
+const usersMessage = document.getElementById("usersMessage");
+const usersList = document.getElementById("usersList");
+const roleSelect = document.getElementById("role");
+
+const roleNames = {
+    admin: "Admin",
+    hr: "HR",
+    employee: "Hojjetaa"
+};
+
+async function checkPermission() {
+
+    const { data: sessionData } =
+        await supabaseClient.auth.getSession();
+
+    if (!sessionData.session) {
+        window.location.href = "login.html";
+        return;
+    }
+
+    const { data: profile, error } =
+        await supabaseClient
+            .from("user_profiles")
+            .select("full_name, role")
+            .eq("id", sessionData.session.user.id)
+            .single();
+
+    if (error || !profile ||
+        !["admin", "hr"].includes(profile.role)) {
+
+        alert("Admin fi HR qofatu fuula kana fayyadamuu danda'a.");
+        window.location.href = "dashboard.html";
+        return;
+    }
+
+    currentRole = profile.role;
+
+    if (currentRole === "hr") {
+        roleSelect.querySelector(
+            'option[value="admin"]'
+        ).remove();
+    }
+
+    loadUsers();
+}
+
+async function loadUsers() {
+
+    usersList.innerHTML = `
+        <tr>
+            <td colspan="4">Odeeffannoo fe'aa jira...</td>
+        </tr>
+    `;
+
+    const { data, error } = await supabaseClient
+        .from("user_profiles")
+        .select("full_name, username, role")
+        .order("created_at", { ascending: false });
+
+    if (error) {
+        usersList.innerHTML = `
+            <tr>
+                <td colspan="4">
+                    Dogoggora: ${error.message}
+                </td>
+            </tr>
+        `;
+        return;
+    }
+
+    if (!data || data.length === 0) {
+        usersList.innerHTML = `
+            <tr>
+                <td colspan="4">
+                    Fayyadamaan hin jiru.
+                </td>
+            </tr>
+        `;
+        return;
+    }
+
+    usersList.innerHTML = "";
+
+    data.forEach((user, index) => {
+
+        const tr = document.createElement("tr");
+
+        const values = [
+            index + 1,
+            user.full_name,
+            user.username,
+            roleNames[user.role] || user.role
+        ];
+
+        values.forEach(value => {
+            const td = document.createElement("td");
+            td.textContent = value;
+            tr.appendChild(td);
+        });
+
+        usersList.appendChild(tr);
+    });
+}
+
+userForm.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const full_name =
+        document.getElementById("full_name").value.trim();
+
+    const username =
+        document.getElementById("username").value.trim().toLowerCase();
+
+    const password =
+        document.getElementById("password").value;
+
+    const role =
+        document.getElementById("role").value;
+
+    if (!full_name || !username || !password || !role) {
+        usersMessage.textContent =
+            "Odeeffannoo hunda guuti.";
+        return;
+    }
+
+    if (!/^[a-z0-9._-]+$/.test(username)) {
+        usersMessage.textContent =
+            "Maqaa seensaa keessatti qubee, lakkoofsa, tuqaa fi - qofa fayyadami.";
+        return;
+    }
+
+    if (password.length < 6) {
+        usersMessage.textContent =
+            "Jecha iccitii yoo xiqqaate qubee 6 qabaachuu qaba.";
+        return;
+    }
+
+    if (currentRole === "hr" && role === "admin") {
+        usersMessage.textContent =
+            "HR fayyadamaa Admin uumuu hin danda'u.";
+        return;
+    }
+
+    // Email ofumaan uumuu
+    const email = username + "@hojjattoota.local";
+
+    usersMessage.textContent =
+        "Fayyadamaa uumuu irratti argamna...";
+
+    const { data, error } =
+        await supabaseClient.functions.invoke(
+            "create-user",
+            {
+                body: {
+                    full_name,
+                    username,
+                    email,
+                    password,
+                    role
+                }
+            }
+        );
+
+    if (error) {
+        let errorMessage = error.message;
+
+        if (error.context) {
+            try {
+                const responseData =
+                    await error.context.json();
+
+                errorMessage =
+                    responseData.message ||
+                    JSON.stringify(responseData);
+            } catch (e) {
+                errorMessage = error.message;
+            }
+        }
+
+        usersMessage.textContent =
+            "Dogoggora: " + errorMessage;
+
+        return;
+    }
+
+    if (!data || !data.success) {
+        usersMessage.textContent =
+            data?.message || "Fayyadamaa uumuu hin dandeenye.";
+        return;
+    }
+
+    usersMessage.textContent =
+        "Fayyadamaan milkaa'inaan uumame!";
+
+    userForm.reset();
+
+    await loadUsers();
+
+});
+
+checkPermission();
+
+</script>
+
+</body>
+</html>

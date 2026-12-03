@@ -1,0 +1,618 @@
+
+<!DOCTYPE html>
+<html lang="om">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galmee Argama Hojjattootaa</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #f1f6f2;
+            color: #26352b;
+            font-family: Arial, sans-serif;
+        }
+
+        header {
+            background: linear-gradient(135deg, #075b36, #13834f);
+            color: white;
+            text-align: center;
+            padding: 25px 12px;
+            border-bottom: 5px solid #d6ad45;
+        }
+
+        header h1 {
+            font-size: 22px;
+            margin: 5px 0 12px;
+        }
+
+        header h2 {
+            font-size: 15px;
+            margin: 0;
+            font-weight: normal;
+        }
+
+        .attendance-container {
+            max-width: 1100px;
+            margin: 25px auto;
+            padding: 0 12px;
+        }
+
+        .page-intro {
+            margin-bottom: 20px;
+        }
+
+        .page-intro h2 {
+            color: #075b36;
+            margin-bottom: 8px;
+        }
+
+        .page-intro p {
+            color: #64736a;
+        }
+
+        .attendance-card {
+            background: white;
+            padding: 20px;
+            margin-bottom: 22px;
+            border-radius: 13px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.07);
+            border-top: 4px solid #d6ad45;
+        }
+
+        .attendance-card h2 {
+            color: #075b36;
+            margin-top: 0;
+            margin-bottom: 18px;
+        }
+
+        .attendance-card label {
+            display: block;
+            margin-top: 14px;
+            font-weight: bold;
+            color: #34483a;
+        }
+
+        .attendance-card input,
+        .attendance-card select,
+        .attendance-card textarea {
+            width: 100%;
+            padding: 12px;
+            margin-top: 6px;
+            border: 1px solid #cbd8ce;
+            border-radius: 8px;
+            font-size: 15px;
+            background: white;
+        }
+
+        .attendance-card input:focus,
+        .attendance-card select:focus,
+        .attendance-card textarea:focus {
+            outline: none;
+            border-color: #13834f;
+            box-shadow: 0 0 0 3px rgba(19,131,79,0.10);
+        }
+
+        .attendance-card button {
+            padding: 12px 17px;
+            margin-top: 16px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .save-btn {
+            background: #075b36;
+            color: white;
+            width: 100%;
+        }
+
+        .save-btn:hover {
+            background: #06472b;
+        }
+
+        .refresh-btn {
+            background: #16804b;
+            color: white;
+            margin-bottom: 15px;
+        }
+
+        .back-btn {
+            display: inline-block;
+            background: #eaf3ec;
+            color: #075b36;
+            border: 1px solid #cbded0;
+            padding: 11px 16px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .date-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 9px;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+            border: 1px solid #dce7df;
+            border-radius: 9px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+            background: white;
+        }
+
+        th {
+            background: #075b36;
+            color: white;
+            padding: 12px 10px;
+            text-align: center;
+            white-space: nowrap;
+            font-size: 13px;
+        }
+
+        td {
+            border-bottom: 1px solid #e5ece7;
+            padding: 11px;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        tbody tr:nth-child(even) {
+            background: #f4f8f5;
+        }
+
+        tbody tr:hover {
+            background: #e9f4ec;
+        }
+
+        #attendanceMessage {
+            margin-top: 14px;
+            font-weight: bold;
+            overflow-wrap: anywhere;
+        }
+
+        footer {
+            margin-top: 30px;
+            padding: 18px 10px;
+            text-align: center;
+            background: #075b36;
+            color: white;
+            border-top: 4px solid #d6ad45;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 20px 10px;
+            }
+
+            header h1 {
+                font-size: 18px;
+            }
+
+            header h2 {
+                font-size: 13px;
+            }
+
+            .attendance-container {
+                margin: 15px auto;
+                padding: 0 9px;
+            }
+
+            .attendance-card {
+                padding: 15px 12px;
+            }
+
+            .date-row {
+                gap: 5px;
+            }
+
+            .date-row select {
+                padding: 10px 5px;
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>SIRNA BULCHIINSA HOJJATTOOTAA</h1>
+    <h2>WAAJJIRA KAROORAA FI MAALLAQAA MAGAALA SHAAKKISOO</h2>
+</header>
+
+<div class="attendance-container">
+
+    <div class="page-intro">
+        <h2>Galmee Argama Hojjattootaa</h2>
+        <p>Argama fi hafuu hojjettootaa galmeessi.</p>
+    </div>
+
+    <a href="dashboard.html" class="back-btn">
+        ← Gara Daashboordii Deebi'i
+    </a>
+
+    <div class="attendance-card">
+        <h2>Galmee Haaraa</h2>
+
+        <form id="attendanceForm">
+
+            <label>Hojjetaa</label>
+            <select id="employee_id" required>
+                <option value="">Hojjetaa filadhu</option>
+            </select>
+
+            <label>Guyyaa (Lakkoofsa Itoophiyaa)</label>
+
+            <div class="date-row">
+                <select id="attendance_year" required>
+                    <option value="">Bara</option>
+                </select>
+
+                <select id="attendance_month" required>
+                    <option value="">Ji'a</option>
+                </select>
+
+                <select id="attendance_day" required>
+                    <option value="">Guyyaa</option>
+                </select>
+            </div>
+
+            <label>Haala Argamaa</label>
+            <select id="status" required>
+                <option value="argame">Argame</option>
+                <option value="hafe">Hafe</option>
+            </select>
+
+            <label>Yeroo Dhufaa</label>
+            <input type="time" id="arrival_time">
+
+            <label>Yeroo Ba'aa</label>
+            <input type="time" id="departure_time">
+
+            <label>Daqiiqaa Tursiisaa</label>
+            <input type="number" id="late_minutes"
+                   min="0" value="0">
+
+            <label>Yaada Dabalataa</label>
+            <textarea id="notes" rows="3"
+                placeholder="Yaada yoo jiraate barreessi..."></textarea>
+
+            <button type="submit" class="save-btn">
+                Galmeessi
+            </button>
+
+        </form>
+
+        <p id="attendanceMessage"></p>
+    </div>
+
+    <div class="attendance-card">
+        <h2>Tarree Galmee Argamaa</h2>
+
+        <button type="button"
+                class="refresh-btn"
+                onclick="loadAttendance()">
+            Tarree Haaromsi
+        </button>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Lak.</th>
+                        <th>Maqaa Hojjetaa</th>
+                        <th>Guyyaa</th>
+                        <th>Haala</th>
+                        <th>Yeroo Dhufaa</th>
+                        <th>Yeroo Ba'aa</th>
+                        <th>Tursiisaa</th>
+                    </tr>
+                </thead>
+
+                <tbody id="attendanceList">
+                    <tr>
+                        <td colspan="7">Fe'aa jira...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    <p>Waajjira Karooraa fi Maallaqaa Magaala Shaakkisoo</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+<script src="ethiopian-calendar.js"></script>
+
+<script>
+
+const months = [
+    "Fulbaana", "Onkololeessa", "Sadaasa",
+    "Muddee", "Amajjii", "Guraandhala",
+    "Bitooteessa", "Ebla", "Caamsaa",
+    "Waxabajjii", "Adooleessa", "Hagayya",
+    "Pagume"
+];
+
+const employeeSelect = document.getElementById("employee_id");
+const yearSelect = document.getElementById("attendance_year");
+const monthSelect = document.getElementById("attendance_month");
+const daySelect = document.getElementById("attendance_day");
+const attendanceForm = document.getElementById("attendanceForm");
+const attendanceMessage = document.getElementById("attendanceMessage");
+
+let employees = [];
+
+function showMessage(message, success = false) {
+    attendanceMessage.textContent = message;
+    attendanceMessage.style.color = success ? "#087f5b" : "#bd3434";
+}
+
+function fillDateOptions() {
+    const currentYear = new Date().getFullYear() - 7;
+
+    for (let year = currentYear - 5; year <= currentYear + 5; year++) {
+        const option = document.createElement("option");
+        option.value = year;
+        option.textContent = year;
+        yearSelect.appendChild(option);
+    }
+
+    months.forEach((month, index) => {
+        const option = document.createElement("option");
+        option.value = index + 1;
+        option.textContent = month;
+        monthSelect.appendChild(option);
+    });
+}
+
+function updateDays() {
+    const year = Number(yearSelect.value);
+    const month = Number(monthSelect.value);
+
+    daySelect.innerHTML = '<option value="">Guyyaa</option>';
+
+    if (!year || !month) return;
+
+    const maxDay = month === 13
+        ? (isEthiopianLeapYear(year) ? 6 : 5)
+        : 30;
+
+    for (let day = 1; day <= maxDay; day++) {
+        const option = document.createElement("option");
+        option.value = day;
+        option.textContent = day;
+        daySelect.appendChild(option);
+    }
+}
+
+yearSelect.addEventListener("change", updateDays);
+monthSelect.addEventListener("change", updateDays);
+
+async function checkPermission() {
+    const { data: { session }, error } =
+        await supabaseClient.auth.getSession();
+
+    if (error || !session) {
+        location.href = "login.html";
+        return false;
+    }
+
+    const { data: profile, error: profileError } =
+        await supabaseClient
+            .from("user_profiles")
+            .select("role")
+            .eq("id", session.user.id)
+            .single();
+
+    if (profileError ||
+        !profile ||
+        !["admin", "hr"].includes(profile.role)) {
+
+        document.querySelector(".attendance-container").innerHTML =
+            "<h2>Fuula kana fayyadamuuf hayyama hin qabdu.</h2>" +
+            "<button onclick=\"location.href='dashboard.html'\">" +
+            "Daashboordii Deebi'i</button>";
+
+        return false;
+    }
+
+    return true;
+}
+
+async function loadEmployees() {
+    const { data, error } = await supabaseClient
+        .from("employees")
+        .select("id, full_name")
+        .order("full_name");
+
+    if (error) {
+        showMessage("Hojjettoota fe'uu hin dandeenye: " + error.message);
+        return;
+    }
+
+    employees = data || [];
+
+    employeeSelect.innerHTML =
+        '<option value="">Hojjetaa filadhu</option>';
+
+    employees.forEach(employee => {
+        const option = document.createElement("option");
+        option.value = employee.id;
+        option.textContent = employee.full_name;
+        employeeSelect.appendChild(option);
+    });
+}
+
+attendanceForm.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const employeeId = employeeSelect.value;
+    const year = Number(yearSelect.value);
+    const month = Number(monthSelect.value);
+    const day = Number(daySelect.value);
+
+    if (!employeeId) {
+        showMessage("Maaloo hojjetaa filadhu.");
+        return;
+    }
+
+    if (!validateEthiopianDate(year, month, day)) {
+        showMessage("Maaloo guyyaa Itoophiyaa sirrii filadhu.");
+        return;
+    }
+
+    let gregorianDate;
+
+    try {
+        gregorianDate = ethiopianToGregorian(year, month, day);
+    } catch (error) {
+        showMessage(error.message);
+        return;
+    }
+
+    const status = document.getElementById("status").value;
+    const arrival = document.getElementById("arrival_time").value;
+    const departure = document.getElementById("departure_time").value;
+    const lateMinutes = Number(document.getElementById("late_minutes").value || 0);
+
+    if (lateMinutes < 0 || !Number.isFinite(lateMinutes)) {
+        showMessage("Daqiiqaa tursiisaa sirrii galchi.");
+        return;
+    }
+
+    if (status === "argame" && arrival && departure && departure < arrival) {
+        showMessage("Yeroon ba'aa yeroo dhufaa dura ta'uu hin danda'u.");
+        return;
+    }
+
+    const record = {
+        employee_id: employeeId,
+        attendance_date: gregorianDate,
+        status: status,
+        arrival_time: status === "argame" ? (arrival || null) : null,
+        departure_time: status === "argame" ? (departure || null) : null,
+        late_minutes: status === "argame" ? lateMinutes : 0,
+        notes: document.getElementById("notes").value.trim()
+    };
+
+    const { error } = await supabaseClient
+        .from("attendance")
+        .upsert(record, {
+            onConflict: "employee_id,attendance_date"
+        });
+
+    if (error) {
+        showMessage("Galmeen hin milkoofne: " + error.message);
+        return;
+    }
+
+    showMessage("Galmeen argamaa milkaa'inaan kuufameera!", true);
+
+    attendanceForm.reset();
+    daySelect.innerHTML = '<option value="">Guyyaa</option>';
+
+    await loadAttendance();
+});
+
+async function loadAttendance() {
+    const list = document.getElementById("attendanceList");
+
+    list.innerHTML = "<tr><td colspan='7'>Fe'aa jira...</td></tr>";
+
+    const { data, error } = await supabaseClient
+        .from("attendance")
+        .select(`
+            id,
+            attendance_date,
+            status,
+            arrival_time,
+            departure_time,
+            late_minutes,
+            employees(full_name)
+        `)
+        .order("attendance_date", { ascending: false });
+
+    if (error) {
+        list.innerHTML =
+            '<tr><td colspan="7">Dogoggora: ' +
+            error.message + '</td></tr>';
+        return;
+    }
+
+    if (!data || data.length === 0) {
+        list.innerHTML =
+            '<tr><td colspan="7">Galmeen hin jiru.</td></tr>';
+        return;
+    }
+
+    list.innerHTML = "";
+
+    data.forEach((item, index) => {
+        let dateText = item.attendance_date;
+
+        try {
+            dateText = formatEthiopianDate(item.attendance_date);
+        } catch (error) {
+            console.error(error);
+        }
+
+        const row = document.createElement("tr");
+
+        const values = [
+            index + 1,
+            item.employees?.full_name || "Hin beekamne",
+            dateText,
+            item.status === "argame" ? "Argame" : "Hafe",
+            item.arrival_time || "-",
+            item.departure_time || "-",
+            item.late_minutes || 0
+        ];
+
+        values.forEach(value => {
+            const cell = document.createElement("td");
+            cell.textContent = value;
+            row.appendChild(cell);
+        });
+
+        list.appendChild(row);
+    });
+}
+
+async function startPage() {
+    fillDateOptions();
+
+    const allowed = await checkPermission();
+
+    if (!allowed) return;
+
+    await loadEmployees();
+    await loadAttendance();
+}
+
+startPage();
+
+</script>
+
+</body>
+</html>

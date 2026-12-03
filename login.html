@@ -1,0 +1,363 @@
+
+<!DOCTYPE html>
+<html lang="om">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Seensa Sirna Hojjattootaa</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body.login-page {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(
+                135deg,
+                #eaf5ef,
+                #f7faf8,
+                #dceee4
+            );
+            display: flex;
+            flex-direction: column;
+        }
+
+        .login-header {
+            background: linear-gradient(
+                120deg,
+                #075b3c,
+                #07834f
+            );
+            color: white;
+            text-align: center;
+            padding: 38px 15px;
+            border-bottom: 7px solid #e4c84b;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+
+        .login-header h1 {
+            font-size: 27px;
+            margin: 0 0 15px;
+            letter-spacing: 1px;
+        }
+
+        .login-header h2 {
+            font-size: 17px;
+            font-weight: normal;
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        .login-main {
+            width: 100%;
+            max-width: 520px;
+            margin: 55px auto;
+            padding: 0 18px;
+            flex: 1;
+        }
+
+        .login-card {
+            background: white;
+            padding: 35px 28px;
+            border-radius: 25px;
+            box-shadow: 0 12px 35px rgba(0,70,40,0.12);
+            border: 1px solid #e4eee8;
+        }
+
+        .login-card h2 {
+            text-align: center;
+            color: #086441;
+            font-size: 27px;
+            margin-top: 5px;
+            margin-bottom: 12px;
+        }
+
+        .login-subtitle {
+            text-align: center;
+            color: #68766f;
+            font-size: 16px;
+            margin-bottom: 30px;
+        }
+
+        .login-decoration {
+            width: 75px;
+            height: 5px;
+            background: #e4c84b;
+            border-radius: 10px;
+            margin: 0 auto 25px;
+        }
+
+        .login-card label {
+            display: block;
+            color: #175b40;
+            font-weight: bold;
+            font-size: 16px;
+            margin-top: 20px;
+            margin-bottom: 8px;
+        }
+
+        .login-card input {
+            width: 100%;
+            padding: 16px;
+            border: 2px solid #d5e5dc;
+            border-radius: 12px;
+            font-size: 16px;
+            outline: none;
+            background: #fafffc;
+            transition: 0.3s;
+        }
+
+        .login-card input:focus {
+            border-color: #07834f;
+            box-shadow: 0 0 0 3px rgba(7,131,79,0.12);
+            background: white;
+        }
+
+        .login-button {
+            width: 100%;
+            padding: 17px;
+            margin-top: 30px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(
+                120deg,
+                #087448,
+                #0b9860
+            );
+            color: white;
+            font-size: 19px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 5px 12px rgba(0,100,55,0.2);
+            transition: 0.3s;
+        }
+
+        .login-button:active {
+            transform: scale(0.98);
+        }
+
+        .login-button:hover {
+            background: #075b3c;
+        }
+
+        #loginMessage {
+            text-align: center;
+            font-weight: bold;
+            margin-top: 20px;
+            color: #087448;
+            overflow-wrap: anywhere;
+        }
+
+        .login-footer {
+            background: #075b43;
+            color: white;
+            text-align: center;
+            padding: 22px 12px;
+            font-size: 15px;
+            margin-top: auto;
+        }
+
+        @media (max-width: 480px) {
+            .login-header {
+                padding: 30px 12px;
+            }
+
+            .login-header h1 {
+                font-size: 21px;
+            }
+
+            .login-header h2 {
+                font-size: 14px;
+            }
+
+            .login-main {
+                margin: 35px auto;
+            }
+
+            .login-card {
+                padding: 28px 20px;
+            }
+
+            .login-card h2 {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body class="login-page">
+
+<header class="login-header">
+    <h1>SIRNA BULCHIINSA HOJJATTOOTAA</h1>
+
+    <h2>
+        WAAJJIRA KAROORAA FI MAALLAQAA
+        MAGAALA SHAAKKISOO
+    </h2>
+</header>
+
+<main class="login-main">
+
+    <section class="login-card">
+
+        <h2>Seensa Sirna Hojjattootaa</h2>
+
+        <div class="login-decoration"></div>
+
+        <p class="login-subtitle">Yooyyaa!
+            Baga gara Sirna Bulchiinsa Hojjattootaa dhuttan!
+            Akka itti fuftuuf seeni.
+        </p>
+
+        <form id="loginForm">
+
+            <label for="username">
+                Maqaa Fayyadamaa
+            </label>
+
+            <input
+                type="text"
+                id="username"
+                placeholder="Maqaa fayyadamaa galchi"
+                autocomplete="username"
+                required
+            >
+
+            <label for="password">
+                paaswoordii
+            </label>
+
+            <input
+                type="password"
+                id="password"
+                placeholder="Pswrd kee galchi"
+                autocomplete="current-password"
+                required
+            >
+
+            <button type="submit"
+                class="login-button">
+                Seeni
+            </button>
+
+            <p id="loginMessage"></p>
+
+        </form>
+
+    </section>
+
+</main>
+
+<footer class="login-footer">
+    <p>
+        Waajjira Karooraa fi Maallaqaa
+        Magaalaa Shaakkisoo
+    </p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+
+<script>
+const loginForm = document.getElementById("loginForm");
+const loginMessage = document.getElementById("loginMessage");
+
+loginForm.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const username =
+        document.getElementById("username").value.trim();
+
+    const password =
+        document.getElementById("password").value;
+
+    loginMessage.textContent = "Seensa mirkaneessaa jira...";
+
+    try {
+
+        const { data, error } =
+            await supabaseClient.functions.invoke(
+                "login-with-username",
+                {
+                    body: {
+                        username: username,
+                        password: password
+                    }
+                }
+            );
+
+        if (error) throw error;
+
+        const session = data?.session || data;
+
+        if (!session?.access_token ||
+            !session?.refresh_token) {
+
+            throw new Error(
+                data?.message ||
+                "Odeeffannoo seensaa sirrii hin arganne."
+            );
+        }
+
+        const { error: sessionError } =
+            await supabaseClient.auth.setSession({
+                access_token: session.access_token,
+                refresh_token: session.refresh_token
+            });
+
+        if (sessionError) throw sessionError;
+
+        const { data: userData, error: userError } =
+            await supabaseClient.auth.getUser();
+
+        if (userError) throw userError;
+
+        const userId = userData.user.id;
+
+        const { data: profile, error: profileError } =
+            await supabaseClient
+                .from("user_profiles")
+                .select("role")
+                .eq("id", userId)
+                .single();
+
+        if (profileError) throw profileError;
+
+        loginMessage.textContent = "Seensa milkaa'eera!";
+
+        if (profile.role === "employee") {
+
+            window.location.href =
+                "employee-dashboard.html";
+
+        } else if (
+            profile.role === "admin" ||
+            profile.role === "hr"
+        ) {
+
+            window.location.href =
+                "dashboard.html";
+
+        } else {
+
+            throw new Error(
+                "Gaheen fayyadamaa sirrii miti."
+            );
+        }
+
+    } catch (error) {
+
+        loginMessage.textContent =
+            "Seenuun hin milkoofne: " + error.message;
+    }
+});
+</script>
+
+</body>
+</html>

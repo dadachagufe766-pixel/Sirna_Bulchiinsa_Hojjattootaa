@@ -1,0 +1,886 @@
+
+<!DOCTYPE html>
+<html lang="om">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bulchiinsa Mindaa Hojjattootaa</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #f1f7f3;
+            font-family: Arial, sans-serif;
+            color: #26352c;
+        }
+
+        .salary-container {
+            max-width: 1150px;
+            margin: 20px auto;
+            padding: 15px;
+        }
+
+        .salary-header {
+            background: linear-gradient(135deg, #075b38, #138653);
+            color: white;
+            padding: 27px 20px;
+            border-radius: 16px;
+            text-align: center;
+            margin-bottom: 22px;
+            border-bottom: 5px solid #d6ad45;
+            box-shadow: 0 5px 15px #0002;
+        }
+
+        .salary-header h2 {
+            margin: 0 0 8px;
+            font-size: 23px;
+        }
+
+        .salary-header p {
+            margin: 0;
+            color: #e1f4e8;
+            font-size: 14px;
+        }
+
+        .salary-box {
+            background: white;
+            padding: 22px;
+            margin-bottom: 22px;
+            border-radius: 15px;
+            box-shadow: 0 3px 13px #174d3020;
+            border: 1px solid #e2eee6;
+        }
+
+        .salary-box h3 {
+            color: #08623b;
+            border-left: 5px solid #d6ad45;
+            padding: 8px 12px;
+            margin-top: 0;
+            margin-bottom: 20px;
+            background: #f3f8f4;
+            border-radius: 5px;
+        }
+
+        .salary-box label {
+            display: block;
+            font-weight: bold;
+            color: #315b42;
+            margin: 12px 0 6px;
+            font-size: 14px;
+        }
+
+        .salary-box input,
+        .salary-box select {
+            width: 100%;
+            padding: 13px;
+            margin: 0 0 10px;
+            border: 1px solid #cbded1;
+            border-radius: 8px;
+            background: #fbfdfb;
+            font-size: 15px;
+            outline: none;
+        }
+
+        .salary-box input:focus,
+        .salary-box select:focus {
+            border-color: #138653;
+            box-shadow: 0 0 0 3px #13865320;
+        }
+
+        .net-box {
+            background: #edf8f0;
+            border: 1px solid #c9e8d1;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            text-align: center;
+        }
+
+        .net-box p {
+            margin: 0;
+            font-weight: bold;
+            color: #285a38;
+        }
+
+        .net-salary {
+            display: block;
+            font-size: 25px;
+            font-weight: bold;
+            color: #078044;
+            margin-top: 7px;
+        }
+
+        button {
+            border: none;
+            border-radius: 8px;
+            padding: 12px 18px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.2s;
+            margin: 5px 3px;
+        }
+
+        button:active {
+            transform: scale(0.97);
+        }
+
+        #submitButton {
+            background: #087b48;
+            color: white;
+        }
+
+        #submitButton:hover {
+            background: #055d36;
+        }
+
+        .cancel-button {
+            background: #737d76;
+            color: white;
+        }
+
+        .edit-button {
+            background: #1976d2;
+            color: white;
+            padding: 9px 12px;
+        }
+
+        .delete-button {
+            background: #c62828;
+            color: white;
+            padding: 9px 12px;
+        }
+
+        .dashboard-button {
+            display: block;
+            width: 100%;
+            max-width: 350px;
+            margin: 20px auto;
+            background: #075b38;
+            color: white;
+            padding: 14px;
+        }
+
+        .table-scroll {
+            width: 100%;
+            overflow-x: auto;
+            border-radius: 9px;
+        }
+
+        .salary-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 950px;
+            background: white;
+        }
+
+        .salary-table th,
+        .salary-table td {
+            border: 1px solid #e0e9e2;
+            padding: 12px 10px;
+            text-align: left;
+            white-space: nowrap;
+            font-size: 13px;
+        }
+
+        .salary-table th {
+            background: #09643d;
+            color: white;
+            font-weight: bold;
+        }
+
+        .salary-table tr:nth-child(even) {
+            background: #f3f8f4;
+        }
+
+        .salary-table tr:hover {
+            background: #e9f5ec;
+        }
+
+        #salaryMessage {
+            font-weight: bold;
+            margin: 15px 0 0;
+            padding: 10px;
+            border-radius: 7px;
+            color: #08623b;
+            overflow-wrap: anywhere;
+        }
+
+        @media (max-width: 600px) {
+            .salary-container {
+                padding: 10px;
+                margin: 10px auto;
+            }
+
+            .salary-header {
+                padding: 22px 12px;
+            }
+
+            .salary-header h2 {
+                font-size: 19px;
+            }
+
+            .salary-box {
+                padding: 15px;
+            }
+
+            .salary-box h3 {
+                font-size: 17px;
+            }
+
+            .salary-box input,
+            .salary-box select {
+                font-size: 14px;
+            }
+
+            button {
+                padding: 11px 13px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="salary-container">
+
+    <div class="salary-header">
+        <h2>Bulchiinsa Mindaa Hojjattootaa</h2>
+        <p>Waajjira Karooraa fi Maallaqaa Magaalaa Shaakkisoo</p>
+    </div>
+
+    <div class="salary-box">
+
+        <h3 id="formTitle">Galmee Mindaa Haaraa</h3>
+
+        <form id="salaryForm">
+
+            <label>Hojjetaa</label>
+            <select id="employee_id" required>
+                <option value="">Hojjetaa filadhu</option>
+            </select>
+
+            <label>Bara Itoophiyaa</label>
+            <input
+                type="number"
+                id="salary_year"
+                min="1900"
+                max="2100"
+                placeholder="Fakkeenya: 2019"
+                required
+            >
+
+            <label>Ji'a Itoophiyaa</label>
+            <select id="salary_month" required>
+                <option value="">Ji'a filadhu</option>
+            </select>
+
+            <label>Mindaa Bu'uuraa</label>
+            <input
+                type="number"
+                id="basic_salary"
+                min="0"
+                step="0.01"
+                value="0"
+                required
+            >
+
+            <label>Dabalata Mindaa</label>
+            <input
+                type="number"
+                id="allowance"
+                min="0"
+                step="0.01"
+                value="0"
+                required
+            >
+
+            <label>Hir'ina Mindaa</label>
+            <input
+                type="number"
+                id="deduction"
+                min="0"
+                step="0.01"
+                value="0"
+                required
+            >
+
+            <div class="net-box">
+                <p>Mindaa Qulqulluu</p>
+                <span class="net-salary" id="netSalary">0.00</span>
+            </div>
+
+            <label>Haala Kaffaltii</label>
+            <select id="payment_status" required>
+                <option value="hin kaffalamne">Hin Kaffalamne</option>
+                <option value="kaffalame">Kaffalame</option>
+            </select>
+
+            <button type="submit" id="submitButton">
+                Mindaa Galmeessi
+            </button>
+
+            <button
+                type="button"
+                id="cancelEdit"
+                class="cancel-button"
+                style="display:none;"
+            >
+                Gulaallii Haqi
+            </button>
+
+        </form>
+
+        <p id="salaryMessage"></p>
+
+    </div>
+
+    <div class="salary-box">
+
+        <h3>Tarree Mindaa Hojjattootaa</h3>
+
+        <div class="table-scroll">
+            <table class="salary-table">
+                <thead>
+                    <tr>
+                        <th>Lak.</th>
+                        <th>Maqaa Hojjetaa</th>
+                        <th>Bara</th>
+                        <th>Ji'a</th>
+                        <th>Mindaa Bu'uuraa</th>
+                        <th>Dabalata</th>
+                        <th>Hir'ina</th>
+                        <th>Mindaa Qulqulluu</th>
+                        <th>Haala Kaffaltii</th>
+                        <th>Gocha</th>
+                    </tr>
+                </thead>
+
+                <tbody id="salaryList">
+                    <tr>
+                        <td colspan="10">Odeeffannoo fe'aa jira...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <button
+        class="dashboard-button"
+        onclick="window.location.href='dashboard.html'"
+    >
+        Gara Daashboordiitti Deebi'i
+    </button>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+
+<script>
+
+const months = [
+    "Fulbaana",
+    "Onkololeessa",
+    "Sadaasa",
+    "Muddee",
+    "Amajjii",
+    "Guraandhala",
+    "Bitooteessa",
+    "Ebla",
+    "Caamsaa",
+    "Waxabajjii",
+    "Adooleessa",
+    "Hagayya",
+    "Pagume"
+];
+
+const employeeSelect =
+    document.getElementById("employee_id");
+
+const monthSelect =
+    document.getElementById("salary_month");
+
+const salaryForm =
+    document.getElementById("salaryForm");
+
+const salaryMessage =
+    document.getElementById("salaryMessage");
+
+const salaryList =
+    document.getElementById("salaryList");
+
+const formTitle =
+    document.getElementById("formTitle");
+
+const submitButton =
+    document.getElementById("submitButton");
+
+const cancelEdit =
+    document.getElementById("cancelEdit");
+
+let currentRole = "";
+let editingSalaryId = null;
+
+function loadMonths() {
+
+    months.forEach((month, index) => {
+
+        const option = document.createElement("option");
+
+        option.value = index + 1;
+        option.textContent = month;
+
+        monthSelect.appendChild(option);
+
+    });
+
+}
+
+function calculateNetSalary() {
+
+    const basic =
+        Number(document.getElementById("basic_salary").value) || 0;
+
+    const allowance =
+        Number(document.getElementById("allowance").value) || 0;
+
+    const deduction =
+        Number(document.getElementById("deduction").value) || 0;
+
+    const net = basic + allowance - deduction;
+
+    document.getElementById("netSalary").textContent =
+        net.toLocaleString("en-US", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        });
+
+}
+
+["basic_salary", "allowance", "deduction"].forEach(id => {
+
+    document.getElementById(id).addEventListener(
+        "input",
+        calculateNetSalary
+    );
+
+});
+
+async function checkPermission() {
+
+    const { data: sessionData } =
+        await supabaseClient.auth.getSession();
+
+    if (!sessionData.session) {
+        window.location.href = "login.html";
+        return;
+    }
+
+    const { data: profile, error } =
+        await supabaseClient
+            .from("user_profiles")
+            .select("role")
+            .eq("id", sessionData.session.user.id)
+            .single();
+
+    if (
+        error ||
+        !profile ||
+        !["admin", "hr"].includes(profile.role)
+    ) {
+
+        alert("Admin fi HR qofatu fuula mindaa kana fayyadamuu danda'a.");
+
+        window.location.href = "dashboard.html";
+        return;
+    }
+
+    currentRole = profile.role;
+
+    loadEmployees();
+    loadSalaries();
+
+}
+
+async function loadEmployees() {
+
+    const { data, error } = await supabaseClient
+        .from("employees")
+        .select("id, full_name")
+        .order("full_name");
+
+    if (error) {
+
+        salaryMessage.textContent =
+            "Dogoggora hojjettoota fe'uu: " + error.message;
+
+        return;
+    }
+
+    employeeSelect.innerHTML =
+        '<option value="">Hojjetaa filadhu</option>';
+
+    data.forEach(employee => {
+
+        const option = document.createElement("option");
+
+        option.value = employee.id;
+        option.textContent = employee.full_name;
+
+        employeeSelect.appendChild(option);
+
+    });
+
+}
+
+async function loadSalaries() {
+
+    salaryList.innerHTML = `
+        <tr>
+            <td colspan="10">Odeeffannoo fe'aa jira...</td>
+        </tr>
+    `;
+
+    const { data, error } = await supabaseClient
+        .from("salaries")
+        .select(`
+            id,
+            employee_id,
+            salary_month,
+            salary_year,
+            basic_salary,
+            allowance,
+            deduction,
+            net_salary,
+            payment_status
+        `)
+        .order("salary_year", { ascending: false })
+        .order("salary_month", { ascending: false });
+
+    if (error) {
+
+        salaryList.innerHTML = `
+            <tr>
+                <td colspan="10">
+                    Dogoggora: ${error.message}
+                </td>
+            </tr>
+        `;
+
+        return;
+    }
+
+    if (!data || data.length === 0) {
+
+        salaryList.innerHTML = `
+            <tr>
+                <td colspan="10">Galmeen mindaa hin jiru.</td>
+            </tr>
+        `;
+
+        return;
+    }
+
+    const { data: employees, error: employeeError } =
+        await supabaseClient
+            .from("employees")
+            .select("id, full_name");
+
+    if (employeeError) {
+
+        salaryList.innerHTML = `
+            <tr>
+                <td colspan="10">
+                    Dogoggora: ${employeeError.message}
+                </td>
+            </tr>
+        `;
+
+        return;
+    }
+
+    const employeeMap = {};
+
+    employees.forEach(employee => {
+        employeeMap[employee.id] = employee.full_name;
+    });
+
+    salaryList.innerHTML = "";
+
+    data.forEach((salary, index) => {
+
+        const tr = document.createElement("tr");
+
+        const values = [
+            index + 1,
+            employeeMap[salary.employee_id] || "Hin argamne",
+            salary.salary_year,
+            months[salary.salary_month - 1] || "Hin beekamne",
+            Number(salary.basic_salary).toFixed(2),
+            Number(salary.allowance).toFixed(2),
+            Number(salary.deduction).toFixed(2),
+            Number(salary.net_salary).toFixed(2),
+            salary.payment_status === "kaffalame"
+                ? "Kaffalame"
+                : "Hin Kaffalamne"
+        ];
+
+        values.forEach(value => {
+
+            const td = document.createElement("td");
+
+            td.textContent = value;
+
+            tr.appendChild(td);
+
+        });
+
+        const editTd = document.createElement("td");
+
+        const editButton = document.createElement("button");
+
+        editButton.textContent = "Gulaali";
+        editButton.className = "edit-button";
+
+        editButton.addEventListener("click", () => {
+            editSalary(salary);
+        });
+
+        editTd.appendChild(editButton);
+
+        const deleteButton = document.createElement("button");
+
+        deleteButton.textContent = "Haqi";
+        deleteButton.className = "delete-button";
+
+        deleteButton.addEventListener("click", () => {
+            deleteSalary(salary.id);
+        });
+
+        editTd.appendChild(deleteButton);
+
+        tr.appendChild(editTd);
+
+        salaryList.appendChild(tr);
+
+    });
+
+}
+
+function editSalary(salary) {
+
+    editingSalaryId = salary.id;
+
+    employeeSelect.value = salary.employee_id;
+
+    document.getElementById("salary_year").value =
+        salary.salary_year;
+
+    monthSelect.value = salary.salary_month;
+
+    document.getElementById("basic_salary").value =
+        salary.basic_salary;
+
+    document.getElementById("allowance").value =
+        salary.allowance;
+
+    document.getElementById("deduction").value =
+        salary.deduction;
+
+    document.getElementById("payment_status").value =
+        salary.payment_status;
+
+    calculateNetSalary();
+
+    formTitle.textContent = "Odeeffannoo Mindaa Gulaali";
+
+    submitButton.textContent = "Jijjiirama Olkaa'i";
+
+    cancelEdit.style.display = "inline-block";
+
+    salaryMessage.textContent =
+        "Amma odeeffannoo mindaa gulaaluu dandeessa.";
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+function resetSalaryForm() {
+
+    editingSalaryId = null;
+
+    salaryForm.reset();
+
+    document.getElementById("netSalary").textContent =
+        "0.00";
+
+    formTitle.textContent = "Galmee Mindaa Haaraa";
+
+    submitButton.textContent = "Mindaa Galmeessi";
+
+    cancelEdit.style.display = "none";
+
+    salaryMessage.textContent = "";
+
+}
+
+cancelEdit.addEventListener("click", resetSalaryForm);
+
+async function deleteSalary(id) {
+
+    const confirmation = confirm(
+        "Mindaa kana guutumaan guutuutti haquu barbaaddaa?"
+    );
+
+    if (!confirmation) {
+        return;
+    }
+
+    salaryMessage.textContent =
+        "Mindaa haqaa jira...";
+
+    const { error } = await supabaseClient
+        .from("salaries")
+        .delete()
+        .eq("id", id);
+
+    if (error) {
+
+        salaryMessage.textContent =
+            "Dogoggora haqaa: " + error.message;
+
+        return;
+    }
+
+    if (editingSalaryId === id) {
+        resetSalaryForm();
+    }
+
+    salaryMessage.textContent =
+        "Galmeen mindaa milkaa'inaan haqameera!";
+
+    await loadSalaries();
+
+}
+
+salaryForm.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const employee_id = employeeSelect.value;
+
+    const salary_year = Number(
+        document.getElementById("salary_year").value
+    );
+
+    const salary_month = Number(monthSelect.value);
+
+    const basic_salary = Number(
+        document.getElementById("basic_salary").value
+    );
+
+    const allowance = Number(
+        document.getElementById("allowance").value
+    );
+
+    const deduction = Number(
+        document.getElementById("deduction").value
+    );
+
+    const payment_status =
+        document.getElementById("payment_status").value;
+
+    if (
+        !employee_id ||
+        !salary_year ||
+        !salary_month ||
+        salary_year < 1900 ||
+        salary_year > 2100 ||
+        basic_salary < 0 ||
+        allowance < 0 ||
+        deduction < 0
+    ) {
+
+        salaryMessage.textContent =
+            "Maaloo odeeffannoo sirrii galchi.";
+
+        return;
+    }
+
+    if (deduction > basic_salary + allowance) {
+
+        salaryMessage.textContent =
+            "Hir'inni mindaa waliigala mindaa caaluu hin danda'u.";
+
+        return;
+    }
+
+    const salaryData = {
+        employee_id,
+        salary_year,
+        salary_month,
+        basic_salary,
+        allowance,
+        deduction,
+        payment_status
+    };
+
+    salaryMessage.textContent =
+        editingSalaryId
+            ? "Jijjiirama olkaa'aa jira..."
+            : "Mindaa galmeessaa jira...";
+
+    let result;
+
+    if (editingSalaryId) {
+
+        result = await supabaseClient
+            .from("salaries")
+            .update(salaryData)
+            .eq("id", editingSalaryId);
+
+    } else {
+
+        result = await supabaseClient
+            .from("salaries")
+            .insert(salaryData);
+
+    }
+
+    if (result.error) {
+
+        salaryMessage.textContent =
+            "Dogoggora: " + result.error.message;
+
+        return;
+    }
+
+    const wasEditing = editingSalaryId !== null;
+
+    resetSalaryForm();
+
+    salaryMessage.textContent = wasEditing
+        ? "Mindaan milkaa'inaan sirreeffameera!"
+        : "Mindaan milkaa'inaan galmaa'e!";
+
+    await loadSalaries();
+
+});
+
+loadMonths();
+checkPermission();
+
+</script>
+
+</body>
+</html>

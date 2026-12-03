@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="om">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tarree Hojjattootaa</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #f1f6f2;
+            color: #26352b;
+            font-family: Arial, sans-serif;
+        }
+
+        header {
+            background: linear-gradient(135deg, #075b36, #13834f);
+            color: white;
+            text-align: center;
+            padding: 25px 12px;
+            border-bottom: 5px solid #d6ad45;
+        }
+
+        header h1 {
+            font-size: 22px;
+            margin: 5px 0 12px;
+        }
+
+        header h2 {
+            font-size: 15px;
+            margin: 0;
+            font-weight: normal;
+        }
+
+        main {
+            width: 100%;
+            max-width: 1200px;
+            margin: 25px auto;
+            padding: 0 12px;
+        }
+
+        .welcome {
+            background: white;
+            padding: 22px;
+            border-radius: 15px;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.07);
+            border-top: 4px solid #d6ad45;
+        }
+
+        .page-title {
+            color: #075b36;
+            margin-top: 0;
+            margin-bottom: 8px;
+            font-size: 23px;
+        }
+
+        .intro {
+            color: #64736a;
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+
+        #searchEmployee {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #cbd8ce;
+            border-radius: 9px;
+            font-size: 16px;
+            outline: none;
+            margin: 8px 0 15px;
+        }
+
+        #searchEmployee:focus {
+            border-color: #13834f;
+            box-shadow: 0 0 0 3px rgba(19,131,79,0.12);
+        }
+
+        #permissionMessage,
+        #employeeMessage {
+            font-weight: bold;
+            overflow-wrap: anywhere;
+        }
+
+        #employeeMessage {
+            color: #075b36;
+        }
+
+        .table-heading {
+            color: #075b36;
+            font-size: 17px;
+            margin: 20px 0 10px;
+        }
+
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+            border: 1px solid #dce7df;
+            border-radius: 10px;
+            background: white;
+        }
+
+        table {
+            width: 100%;
+            min-width: 1100px;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th {
+            background: #075b36;
+            color: white;
+            padding: 12px 10px;
+            white-space: nowrap;
+            font-size: 13px;
+        }
+
+        td {
+            padding: 10px;
+            border-bottom: 1px solid #e5ece7;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        tbody tr:nth-child(even) {
+            background: #f4f8f5;
+        }
+
+        tbody tr:hover {
+            background: #e9f4ec;
+        }
+
+        button {
+            border: none;
+            border-radius: 8px;
+            padding: 11px 17px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        .refresh-button {
+            background: #075b36;
+            color: white;
+            margin-top: 16px;
+        }
+
+        .refresh-button:hover {
+            background: #06472b;
+        }
+
+        .action-button {
+            margin: 3px;
+            padding: 8px 12px;
+            color: white;
+        }
+
+        .edit-button {
+            background: #16804b;
+        }
+
+        .delete-button {
+            background: #bd3434;
+        }
+
+        .edit-area {
+            display: none;
+            background: #f8fbf8;
+            border: 1px solid #d5e3d8;
+            border-top: 4px solid #d6ad45;
+            padding: 20px;
+            margin-top: 25px;
+            border-radius: 12px;
+        }
+
+        .edit-area h2 {
+            color: #075b36;
+            margin-top: 0;
+        }
+
+        .edit-area label {
+            display: block;
+            font-weight: bold;
+            color: #34483a;
+            margin-top: 12px;
+        }
+
+        .edit-area input,
+        .edit-area select {
+            width: 100%;
+            padding: 12px;
+            margin: 6px 0 8px;
+            border: 1px solid #cbd8ce;
+            border-radius: 8px;
+            background: white;
+            font-size: 15px;
+        }
+
+        .edit-area input:focus,
+        .edit-area select:focus {
+            outline: none;
+            border-color: #13834f;
+        }
+
+        .save-button {
+            background: #075b36;
+            color: white;
+            margin-top: 15px;
+        }
+
+        .cancel-button {
+            background: #68766d;
+            color: white;
+            margin-top: 15px;
+        }
+
+        #saveConfirm {
+            display: none;
+            margin-top: 18px;
+            padding: 15px;
+            background: #fff9e9;
+            border: 1px solid #e3c66f;
+            border-radius: 9px;
+        }
+
+        #saveConfirm p {
+            font-weight: bold;
+        }
+
+        #confirmSave {
+            background: #16804b;
+            color: white;
+        }
+
+        #cancelSave {
+            background: #68766d;
+            color: white;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 11px 16px;
+            background: #eaf3ec;
+            color: #075b36;
+            border: 1px solid #cbded0;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .back-link:hover {
+            background: #dcece0;
+        }
+
+        footer {
+            margin-top: 30px;
+            padding: 18px 10px;
+            text-align: center;
+            background: #075b36;
+            color: white;
+            border-top: 4px solid #d6ad45;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 20px 10px;
+            }
+
+            header h1 {
+                font-size: 18px;
+            }
+
+            header h2 {
+                font-size: 13px;
+            }
+
+            main {
+                margin: 15px auto;
+                padding: 0 9px;
+            }
+
+            .welcome {
+                padding: 15px 12px;
+            }
+
+            .page-title {
+                font-size: 20px;
+            }
+
+            .edit-area {
+                padding: 14px;
+            }
+
+            button {
+                padding: 11px 13px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>SIRNA BULCHIINSA HOJJATTOOTAA</h1>
+    <h2>WAAJJIRA KAROORAA FI MAALLAQAA MAGAALA SHAAKKISOO</h2>
+</header>
+
+<main>
+<section class="welcome">
+
+    <h2 class="page-title">Tarree Hojjattootaa</h2>
+    <p class="intro">Odeeffannoo hojjettoota waajjiraa galmaa'e ilaali.</p>
+
+    <input type="search"
+           id="searchEmployee"
+           placeholder="Hojjetaa barbaadi...">
+
+    <p id="permissionMessage"></p>
+    <p id="employeeMessage"></p>
+
+    <h3 class="table-heading">Odeeffannoo Hojjettootaa</h3>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Lak.</th>
+                    <th>Maqaa Guutuu</th>
+                    <th>Saala</th>
+                    <th>Bara Dhalootaa</th>
+                    <th>Sadarkaa Barnootaa</th>
+                    <th>Gosa Barnootaa</th>
+                    <th>Guyyaa Qacarrii (Itoophiyaa)</th>
+                    <th>Gosa Hojii</th>
+                    <th>Gita Hojii</th>
+                    <th>Mindaa</th>
+                    <th>Bilbila</th>
+                    <th>Gocha</th>
+                </tr>
+            </thead>
+
+            <tbody id="employeeList">
+                <tr>
+                    <td colspan="12">Odeeffannoo fe'aa jira...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <button type="button"
+            class="refresh-button"
+            onclick="loadEmployees()">
+        Haaromsi
+    </button>
+
+    <!-- Foormii Gulaaluu -->
+
+    <div id="editArea" class="edit-area">
+
+        <h2>Odeeffannoo Hojjetaa Gulaali</h2>
+
+        <form id="editEmployeeForm">
+
+            <label>Maqaa Guutuu</label>
+            <input type="text" id="editFullName" required>
+
+            <label>Saala</label>
+            <select id="editGender" required>
+                <option value="">Filadhu</option>
+                <option value="Dhiira">Dhiira</option>
+                <option value="Dubartii">Dubartii</option>
+            </select>
+
+            <label>Bara Dhalootaa</label>
+            <input type="number" id="editBirthYear">
+
+            <label>Sadarkaa Barnootaa</label>
+            <input type="text" id="editEducationLevel">
+
+            <label>Gosa Barnootaa</label>
+            <input type="text" id="editEducationType">
+
+            <label>Bara Qacarrii (Itoophiyaa)</label>
+            <select id="editHireYear">
+                <option value="">Bara filadhu</option>
+            </select>
+
+            <label>Ji'a Qacarrii</label>
+            <select id="editHireMonth">
+                <option value="">Ji'a filadhu</option>
+                <option value="1">Fulbaana</option>
+                <option value="2">Onkololeessa</option>
+                <option value="3">Sadaasa</option>
+                <option value="4">Muddee</option>
+                <option value="5">Amajjii</option>
+                <option value="6">Guraandhala</option>
+                <option value="7">Bitooteessa</option>
+                <option value="8">Ebla</option>
+                <option value="9">Caamsaa</option>
+                <option value="10">Waxabajjii</option>
+                <option value="11">Adooleessa</option>
+                <option value="12">Hagayya</option>
+                <option value="13">Pagume</option>
+            </select>
+
+            <label>Guyyaa Qacarrii</label>
+            <select id="editHireDay">
+                <option value="">Guyyaa filadhu</option>
+            </select>
+
+            <label>Gosa Hojii</label>
+            <input type="text" id="editEmploymentType">
+
+            <label>Gita Hojii</label>
+            <input type="text" id="editJobTitle">
+
+            <label>Mindaa</label>
+            <input type="number" id="editSalary" min="0" step="0.01">
+
+            <label>Lakkoofsa Bilbilaa</label>
+            <input type="tel" id="editPhone">
+
+            <button type="submit" class="save-button">
+                Jijjiirama Kuusi
+            </button>
+
+            <button type="button" id="cancelEdit" class="cancel-button">
+                Dhiisi
+            </button>
+
+            <div id="saveConfirm">
+                <p>Jijjiirama odeeffannoo hojjetaa kuusuu barbaaddaa?</p>
+
+                <button type="button" id="confirmSave">
+                    Eeyyee
+                </button>
+
+                <button type="button" id="cancelSave">
+                    Lakkii
+                </button>
+            </div>
+
+        </form>
+    </div>
+
+    <a href="dashboard.html" class="back-link">
+        ← Gara Daashboordii Deebi'i
+    </a>
+
+</section>
+</main>
+
+<footer>
+    <p>Waajjira Karooraa fi Maallaqaa Magaala Shaakkisoo</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+<script src="ethiopian-calendar.js"></script>
+
+<script>
+
+const employeeList = document.getElementById("employeeList");
+const employeeMessage = document.getElementById("employeeMessage");
+const permissionMessage = document.getElementById("permissionMessage");
+const searchEmployee = document.getElementById("searchEmployee");
+
+const editArea = document.getElementById("editArea");
+const editForm = document.getElementById("editEmployeeForm");
+
+const hireYear = document.getElementById("editHireYear");
+const hireMonth = document.getElementById("editHireMonth");
+const hireDay = document.getElementById("editHireDay");
+
+let allEmployees = [];
+let currentRole = "";
+let selectedEmployee = null;
+let pendingEmployeeUpdate = null;
+
+// Bara Itoophiyaa
+
+for (let year = 1900; year <= 2100; year++) {
+    const option = document.createElement("option");
+    option.value = year;
+    option.textContent = year;
+    hireYear.appendChild(option);
+}
+
+// Guyyaa qacarrii
+
+function updateHireDays(selectedDay = "") {
+
+    const year = Number(hireYear.value);
+    const month = Number(hireMonth.value);
+
+    hireDay.innerHTML =
+        '<option value="">Guyyaa filadhu</option>';
+
+    if (!year || !month) return;
+
+    let maxDay = 30;
+
+    if (month === 13) {
+        maxDay = isEthiopianLeapYear(year) ? 6 : 5;
+    }
+
+    for (let day = 1; day <= maxDay; day++) {
+        const option = document.createElement("option");
+        option.value = day;
+        option.textContent = day;
+        hireDay.appendChild(option);
+    }
+
+    if (selectedDay) {
+        hireDay.value = String(selectedDay);
+    }
+}
+
+hireYear.addEventListener("change", function() {
+    updateHireDays();
+});
+
+hireMonth.addEventListener("change", function() {
+    updateHireDays();
+});
+
+// Hayyama fayyadamaa
+
+async function checkPermission() {
+
+    const { data: sessionData, error: sessionError } =
+        await supabaseClient.auth.getSession();
+
+    if (sessionError || !sessionData.session) {
+        window.location.href = "login.html";
+        return false;
+    }
+
+    const user = sessionData.session.user;
+
+    const { data: profile, error } = await supabaseClient
+        .from("user_profiles")
+        .select("role")
+        .eq("id", user.id)
+        .single();
+
+    if (error) {
+        permissionMessage.textContent =
+            "Dogoggora fayyadamaa: " + error.message;
+        return false;
+    }
+
+    if (!profile || !["admin", "hr"].includes(profile.role)) {
+        permissionMessage.textContent =
+            "Admin fi HR qofa fuula kana fayyadamuu danda'u.";
+        return false;
+    }
+
+    currentRole = profile.role;
+    return true;
+}
+
+// Odeeffannoo hojjettootaa fe'uu
+
+async function loadEmployees() {
+
+    employeeMessage.textContent = "Odeeffannoo fe'aa jira...";
+    employeeList.innerHTML = "";
+
+    try {
+
+        const allowed = await checkPermission();
+
+        if (!allowed) {
+            employeeList.innerHTML = "";
+            return;
+        }
+
+        const { data, error } = await supabaseClient
+            .from("employees")
+            .select(`
+                id,
+                full_name,
+                gender,
+                birth_year,
+                education_level,
+                education_type,
+                hire_date,
+                employment_type,
+                job_title,
+                salary,
+                phone
+            `)
+            .order("full_name", { ascending: true });
+
+        if (error) {
+            employeeMessage.textContent =
+                "Dogoggora: " + error.message;
+            return;
+        }
+
+        allEmployees = data || [];
+        displayEmployees(allEmployees);
+
+        employeeMessage.textContent =
+            "Hojjattoota argaman: " + allEmployees.length;
+
+    } catch (error) {
+
+        employeeMessage.textContent =
+            "Dogoggorri uumame: " + error.message;
+
+    }
+}
+
+// Tarree hojjettootaa
+
+function displayEmployees(employees) {
+
+    employeeList.innerHTML = "";
+
+    if (employees.length === 0) {
+        employeeList.innerHTML =
+            '<tr><td colspan="12">Hojjetaan hin argamne.</td></tr>';
+        return;
+    }
+
+    employees.forEach(function(employee, index) {
+
+        const row = document.createElement("tr");
+
+        let hireDate = "";
+
+        if (employee.hire_date) {
+            try {
+                hireDate = formatEthiopianDate(employee.hire_date);
+            } catch (error) {
+                hireDate = employee.hire_date;
+            }
+        }
+
+        const values = [
+            index + 1,
+            employee.full_name,
+            employee.gender,
+            employee.birth_year,
+            employee.education_level,
+            employee.education_type,
+            hireDate,
+            employee.employment_type,
+            employee.job_title,
+            employee.salary,
+            employee.phone
+        ];
+
+        values.forEach(function(value) {
+            const cell = document.createElement("td");
+            cell.textContent = value ?? "";
+            row.appendChild(cell);
+        });
+
+        const actionCell = document.createElement("td");
+
+        const editButton = document.createElement("button");
+        editButton.type = "button";
+        editButton.textContent = "Gulaali";
+        editButton.className = "action-button edit-button";
+
+        editButton.addEventListener("click", function() {
+            editEmployee(employee);
+        });
+
+        const deleteButton = document.createElement("button");
+        deleteButton.type = "button";
+        deleteButton.textContent = "Haqi";
+        deleteButton.className = "action-button delete-button";
+
+        deleteButton.addEventListener("click", function() {
+            deleteEmployee(employee);
+        });
+
+        actionCell.appendChild(editButton);
+        actionCell.appendChild(deleteButton);
+
+        row.appendChild(actionCell);
+        employeeList.appendChild(row);
+    });
+}
+
+// Hojjetaa gulaaluu
+
+function editEmployee(employee) {
+
+    if (!["admin", "hr"].includes(currentRole)) {
+        alert("Admin fi HR qofa gulaaluu danda'u.");
+        return;
+    }
+
+    selectedEmployee = employee;
+    pendingEmployeeUpdate = null;
+
+    document.getElementById("saveConfirm").style.display = "none";
+
+    document.getElementById("editFullName").value =
+        employee.full_name || "";
+
+    document.getElementById("editGender").value =
+        employee.gender || "";
+
+    document.getElementById("editBirthYear").value =
+        employee.birth_year ?? "";
+
+    document.getElementById("editEducationLevel").value =
+        employee.education_level || "";
+
+    document.getElementById("editEducationType").value =
+        employee.education_type || "";
+
+    document.getElementById("editEmploymentType").value =
+        employee.employment_type || "";
+
+    document.getElementById("editJobTitle").value =
+        employee.job_title || "";
+
+    document.getElementById("editSalary").value =
+        employee.salary ?? 0;
+
+    document.getElementById("editPhone").value =
+        employee.phone || "";
+
+    hireYear.value = "";
+    hireMonth.value = "";
+    hireDay.innerHTML =
+        '<option value="">Guyyaa filadhu</option>';
+
+    if (employee.hire_date) {
+        const date = gregorianToEthiopian(employee.hire_date);
+        hireYear.value = String(date.year);
+        hireMonth.value = String(date.month);
+        updateHireDays(date.day);
+    }
+
+    editArea.style.display = "block";
+
+    editArea.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+}
+
+// Jijjiirama kuusuuf qopheessuu
+
+editForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    if (!selectedEmployee) return;
+
+    const full_name =
+        document.getElementById("editFullName").value.trim();
+
+    const gender =
+        document.getElementById("editGender").value;
+
+    const birthYearText =
+        document.getElementById("editBirthYear").value.trim();
+
+    const education_level =
+        document.getElementById("editEducationLevel").value.trim();
+
+    const education_type =
+        document.getElementById("editEducationType").value.trim();
+
+    const employment_type =
+        document.getElementById("editEmploymentType").value.trim();
+
+    const job_title =
+        document.getElementById("editJobTitle").value.trim();
+
+    const salaryText =
+        document.getElementById("editSalary").value;
+
+    const phone =
+        document.getElementById("editPhone").value.trim();
+
+    if (!full_name) {
+        alert("Maqaa guutuu galchi.");
+        return;
+    }
+
+    let birth_year = null;
+
+    if (birthYearText !== "") {
+        birth_year = Number(birthYearText);
+
+        if (!Number.isInteger(birth_year)) {
+            alert("Bara dhalootaa sirrii galchi.");
+            return;
+          }
+    }
+
+    const salary = Number(salaryText);
+
+    if (!Number.isFinite(salary) || salary < 0) {
+        alert("Mindaa sirrii galchi.");
+        return;
+    }
+
+    let hire_date = null;
+
+    const yearText = hireYear.value;
+    const monthText = hireMonth.value;
+    const dayText = hireDay.value;
+
+    if (yearText || monthText || dayText) {
+
+        if (!yearText || !monthText || !dayText) {
+            alert("Bara, ji'a fi guyyaa qacarrii guuti.");
+            return;
+          }
+
+        const year = Number(yearText);
+        const month = Number(monthText);
+        const day = Number(dayText);
+
+        if (!validateEthiopianDate(year, month, day)) {
+            alert("Guyyaan Itoophiyaa sirrii miti.");
+            return;
+        }
+      hire_date = ethiopianToGregorian(year, month, day);
+    }
+
+    pendingEmployeeUpdate = {
+        full_name: full_name,
+        gender: gender,
+        birth_year: birth_year,
+        education_level: education_level,
+        education_type: education_type,
+        hire_date: hire_date,
+        employment_type: employment_type,
+        job_title: job_title,
+        salary: salary,
+        phone: phone
+    };
+
+    document.getElementById("saveConfirm").style.display = "block";
+  employeeMessage.textContent =
+        "Jijjiirama kuusuuf mirkaneessi.";
+
+});
+
+// Eeyyee - jijjiirama kuusuu
+
+document.getElementById("confirmSave")
+.addEventListener("click", async function() {
+
+    if (!pendingEmployeeUpdate || !selectedEmployee) return;
+
+    employeeMessage.textContent = "Jijjiirama kuusaa jira...";
+
+    const { error } = await supabaseClient
+        .from("employees")
+        .update(pendingEmployeeUpdate)
+        .eq("id", selectedEmployee.id);
+  if (error) {
+        employeeMessage.textContent =
+            "Gulaaluun hin milkoofne: " + error.message;
+        return;
+    }
+
+    alert("Odeeffannoon hojjetaa milkaa'inaan gulaalame.");
+
+    document.getElementById("saveConfirm").style.display = "none";
+
+    pendingEmployeeUpdate = null;
+    selectedEmployee = null;
+
+    editArea.style.display = "none";
+    editForm.reset();
+
+    await loadEmployees();
+
+});
+
+  // Lakkii - jijjiirama dhiisuu
+
+document.getElementById("cancelSave")
+.addEventListener("click", function() {
+
+    document.getElementById("saveConfirm").style.display = "none";
+
+    pendingEmployeeUpdate = null;
+
+    employeeMessage.textContent =
+        "Jijjiirama kuusuu dhiiste.";
+
+});
+  // Gulaaluu dhiisuu
+
+document.getElementById("cancelEdit")
+.addEventListener("click", function() {
+
+    editArea.style.display = "none";
+    document.getElementById("saveConfirm").style.display = "none";
+
+    selectedEmployee = null;
+    pendingEmployeeUpdate = null;
+
+    editForm.reset();
+
+});
+
+  // Hojjetaa haquu
+
+async function deleteEmployee(employee) {
+
+    if (!["admin", "hr"].includes(currentRole)) {
+        alert("Admin fi HR qofa hojjetaa haquu danda'u.");
+        return;
+    }
+
+    const answer = confirm(
+        "Hojjetaa " + employee.full_name +
+        " haquu barbaaddaa?\n\n" +
+        "Gocha kana deebisanii hin haqan."
+    );
+
+    if (!answer) return;
+
+    employeeMessage.textContent = "Hojjetaa haqaa jira...";
+
+    const { error } = await supabaseClient
+        .from("employees")
+        .delete()
+        .eq("id", employee.id);
+
+    if (error) {
+        employeeMessage.textContent =
+            "Haqi hin milkoofne: " + error.message;
+        return;
+    }
+
+    alert("Hojjetaan milkaa'inaan haqame.");
+
+    await loadEmployees();
+}
+
+  // Barbaacha hojjettootaa
+
+searchEmployee.addEventListener("input", function() {
+
+    const searchText = this.value.toLowerCase().trim();
+
+    const filteredEmployees = allEmployees.filter(function(employee) {
+
+        const values = [
+            employee.full_name,
+            employee.gender,
+            employee.birth_year,
+            employee.education_level,
+            employee.education_type,
+            employee.employment_type,
+            employee.job_title,
+            employee.salary,
+            employee.phone
+        ];
+
+      return values.some(function(value) {
+            return String(value ?? "")
+                .toLowerCase()
+                .includes(searchText);
+        });
+
+    });
+
+    displayEmployees(filteredEmployees);
+
+});
+
+// Fuula jalqaba irratti fe'uu
+
+loadEmployees();
+  </script>
+
+</body>
+</html>

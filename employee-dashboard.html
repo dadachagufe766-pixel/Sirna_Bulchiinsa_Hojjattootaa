@@ -1,0 +1,690 @@
+
+<!DOCTYPE html>
+<html lang="om">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daashboordii Hojjetaa</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f0f5f2;
+            color: #26352d;
+        }
+
+        header {
+            background: linear-gradient(135deg, #064e3b, #16834a);
+            color: white;
+            text-align: center;
+            padding: 25px 12px;
+        }
+
+        header h1 { font-size: 22px; }
+        header h2 { font-size: 15px; font-weight: normal; }
+
+        main {
+            max-width: 850px;
+            margin: 25px auto;
+            padding: 0 12px;
+        }
+
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 18px rgba(0,0,0,.08);
+        }
+
+        .welcome {
+            color: #087443;
+            text-align: center;
+        }
+
+        .user-box {
+            background: #e7f5ed;
+            padding: 15px;
+            border-left: 5px solid #16834a;
+            border-radius: 8px;
+            margin: 20px 0;
+            font-weight: bold;
+        }
+
+        .section-title {
+            color: #075b36;
+            border-bottom: 2px solid #dcebe2;
+            padding-bottom: 10px;
+            margin-top: 30px;
+        }
+
+        .info-card, .leave-card {
+            border: 1px solid #dcebe2;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 12px 0;
+            background: #f8fcf9;
+        }
+
+        .info-row {
+            padding: 9px 0;
+            border-bottom: 1px solid #e5eee8;
+            overflow-wrap: anywhere;
+        }
+
+        .info-row:last-child { border-bottom: none; }
+
+        label {
+            display: block;
+            margin: 13px 0 6px;
+            font-weight: bold;
+            color: #075b36;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #b8cfc0;
+            border-radius: 7px;
+            font-size: 16px;
+            background: white;
+        }
+
+        textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        button {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .submit-btn {
+            width: 100%;
+            margin-top: 18px;
+            background: #16834a;
+            color: white;
+        }
+
+        .submit-btn:hover { background: #075b36; }
+
+        .logout-btn {
+            background: #b83232;
+            color: white;
+            display: block;
+            margin: 30px auto 5px;
+            min-width: 130px;
+        }
+
+        .status {
+            font-weight: bold;
+        }
+
+        .status-eegaa { color: #b7791f; }
+        .status-raggaasifame { color: #16834a; }
+        .status-didee { color: #b83232; }
+
+        .feedback {
+            background: #eaf3ff;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+
+        /* Jijjiirraa jecha darbii */
+        .password-box {
+            margin-top: 30px;
+            border: 1px solid #dcebe2;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .password-box summary {
+            background: #e7f5ed;
+            color: #075b36;
+            padding: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            list-style: none;
+        }
+
+        .password-box summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .password-box summary::after {
+            content: "+";
+            float: right;
+            font-size: 20px;
+        }
+
+        .password-box[open] summary::after {
+            content: "−";
+        }
+
+        .password-content {
+            padding: 15px;
+            background: #ffffff;
+        }
+
+        #passwordMessage {
+            text-align: center;
+            overflow-wrap: anywhere;
+            font-weight: bold;
+        }
+
+        #pageMessage {
+            text-align: center;
+            overflow-wrap: anywhere;
+        }
+
+        footer {
+            background: #064e3b;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>SIRNA BULCHIINSA HOJJATTOOTAA</h1>
+    <h2>WAAJJIRA KAROORAA FI MAALLAQAA MAGAALA SHAAKKISOO</h2>
+</header>
+
+<main>
+<div class="container">
+
+    <h2 class="welcome">Daashboordii Hojjetaa</h2>
+
+    <div class="user-box" id="userInfo">
+        Odeeffannoo fayyadamaa fe'aa jira...
+    </div>
+
+    <h3 class="section-title">1. Odeeffannoo Dhunfaa Koo</h3>
+    <div class="info-card" id="personalInfo">
+        Odeeffannoo fe'aa jira...
+    </div>
+
+    <h3 class="section-title">2. Hayyama Koo Gaafachuu</h3>
+
+    <form id="leaveForm">
+
+        <label for="leaveType">Gosa Hayyamaa</label>
+        <select id="leaveType" required>
+            <option value="">Gosa hayyamaa filadhu</option>
+            <option value="boqonnaa">Hayyama Boqonnaa</option>
+            <option value="dhukkuba">Hayyama Dhukkubaa</option>
+            <option value="biroo">Hayyama Biroo</option>
+        </select>
+
+        <label for="startDate">Guyyaa Hayyamaa Jalqabuu</label>
+        <input type="text" id="startDate"
+            placeholder="DD/MM/YYYY" required>
+
+        <label for="endDate">Guyyaa Hayyamaa Xumuruu</label>
+        <input type="text" id="endDate"
+            placeholder="DD/MM/YYYY" required>
+
+        <label for="leaveReason">Sababa Hayyamaa</label>
+        <textarea id="leaveReason"
+            placeholder="Sababa hayyamaa kee ibsi..."
+            required></textarea>
+
+        <button type="submit" class="submit-btn">
+            Hayyama Gara HRtti Ergi
+        </button>
+
+    </form>
+
+    <h3 class="section-title">3. Deebii HR Ilaaluu</h3>
+
+    <div id="leaveList">
+        Hayyama kee fe'aa jira...
+    </div>
+
+    <p id="pageMessage"></p>
+
+    <!-- Jijjiirraa jecha darbii -->
+    <details class="password-box">
+
+        <summary>🔐 Jijjiirraa Jecha Darbii</summary>
+
+        <div class="password-content">
+
+            <form id="changePasswordForm">
+
+                <label for="currentPassword">
+                    Jecha Darbii Ammaa
+                </label>
+                <input
+                    type="password"
+                    id="currentPassword"
+                    placeholder="Jecha darbii ammaa galchi"
+                    autocomplete="current-password"
+                    required
+                >
+
+                <label for="newPassword">
+                    Jecha Darbii Haaraa
+                </label>
+                <input
+                    type="password"
+                    id="newPassword"
+                    placeholder="Jecha darbii haaraa galchi"
+                    autocomplete="new-password"
+                    minlength="8"
+                    required
+                >
+
+                <label for="confirmPassword">
+                    Jecha Darbii Haaraa Irra Deebi'i
+                </label>
+                <input
+                    type="password"
+                    id="confirmPassword"
+                    placeholder="Jecha darbii haaraa irra deebi'i"
+                    autocomplete="new-password"
+                    minlength="8"
+                    required
+                >
+
+                <button type="submit" class="submit-btn">
+                    Jecha Darbii Jijjiiri
+                </button>
+
+                <p id="passwordMessage"></p>
+
+            </form>
+
+        </div>
+    </details>
+
+    <button type="button" id="logoutButton" class="logout-btn">
+        Ba'i
+    </button>
+
+</div>
+</main>
+
+<footer>
+    Waajjira Karooraa fi Maallaqaa Magaalaa Shaakkisoo
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+<script src="ethiopian-calendar.js"></script>
+
+<script>
+
+let currentUser = null;
+let currentEmployee = null;
+
+function showMessage(message, color = "black") {
+    const element = document.getElementById("pageMessage");
+    element.textContent = message;
+    element.style.color = color;
+}
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
+
+function convertEthiopianDate(value) {
+
+    const parts = value.trim().split("/");
+
+    if (parts.length !== 3) {
+        throw new Error("Guyyaa bifa DD/MM/YYYY galchi.");
+    }
+
+    const day = Number(parts[0]);
+    const month = Number(parts[1]);
+    const year = Number(parts[2]);
+
+    if (typeof ethiopianToGregorian !== "function") {
+        throw new Error("Faayilli lakkoofsa Itoophiyaa hin banamne.");
+    }
+
+    return ethiopianToGregorian(year, month, day);
+}
+
+function formatDate(dateString) {
+    if (typeof formatEthiopianDate === "function") {
+        return formatEthiopianDate(dateString);
+    }
+    return dateString;
+}
+
+async function initializePage() {
+
+    const {
+        data: sessionData,
+        error: sessionError
+    } = await supabaseClient.auth.getSession();
+
+    if (sessionError || !sessionData.session) {
+        location.href = "login.html";
+        return;
+    }
+
+    currentUser = sessionData.session.user;
+
+    const { data: profile, error: profileError } =
+        await supabaseClient
+            .from("user_profiles")
+            .select("full_name, role")
+            .eq("id", currentUser.id)
+            .single();
+
+    if (profileError || !profile) {
+        showMessage("Odeeffannoo fayyadamaa argachuun hin danda'amne.", "red");
+        return;
+    }
+
+    if (profile.role !== "employee") {
+        location.href = "dashboard.html";
+        return;
+    }
+
+    document.getElementById("userInfo").textContent =
+        "Maqaa: " + profile.full_name +
+        " | gita hojii: Hojjetaa";
+
+    await loadPersonalInfo();
+}
+
+async function loadPersonalInfo() {
+
+    const { data: employee, error } = await supabaseClient
+        .from("employees")
+        .select("*")
+        .eq("auth_user_id", currentUser.id)
+        .maybeSingle();
+
+    if (error) {
+        document.getElementById("personalInfo").textContent =
+            "Dogoggora: " + error.message;
+        return;
+    }
+
+    if (!employee) {
+        document.getElementById("personalInfo").textContent =
+            "Odeeffannoon hojii kee account kanaan wal hin qabanne. HR qunnami.";
+        document.getElementById("leaveForm").style.display = "none";
+        return;
+    }
+
+    currentEmployee = employee;
+
+    const fields = [
+        ["Maqaa Guutuu", employee.full_name],
+        ["Saala", employee.gender],
+        ["Bara Dhalootaa", employee.birth_year],
+        ["Sadarkaa Barnootaa", employee.education_level],
+        ["Gosa Barnootaa", employee.education_type],
+        ["Guyyaa Qacarrii", employee.hire_date ? formatDate(employee.hire_date) : ""],
+        ["Gosa Qacarrii", employee.employment_type],
+        ["Gita Hojii", employee.job_title],
+        ["Mindaa Bu'uuraa", employee.salary ? Number(employee.salary).toLocaleString("en-US") + " Birr" : ""],
+        ["Lakkoofsa Bilbilaa", employee.phone]
+    ];
+
+    const container = document.getElementById("personalInfo");
+    container.innerHTML = "";
+
+    fields.forEach(([label, value]) => {
+        const row = document.createElement("div");
+        row.className = "info-row";
+
+        const strong = document.createElement("strong");
+        strong.textContent = label + ": ";
+
+        row.appendChild(strong);
+        row.appendChild(document.createTextNode(value || "Hin galmoofne"));
+
+        container.appendChild(row);
+    });
+
+    await loadMyLeaves();
+}
+
+document.getElementById("leaveForm")
+.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    if (!currentEmployee) {
+        showMessage("Odeeffannoo hojjetaa hin argamne.", "red");
+        return;
+    }
+
+    try {
+
+        const startDate = convertEthiopianDate(
+            document.getElementById("startDate").value
+        );
+
+        const endDate = convertEthiopianDate(
+            document.getElementById("endDate").value
+        );
+
+        if (endDate < startDate) {
+            showMessage("Guyyaan xumuraa guyyaa jalqabaa dura ta'uu hin qabu.", "red");
+            return;
+        }
+
+        const record = {
+            employee_id: currentEmployee.id,
+            leave_type: document.getElementById("leaveType").value,
+            start_date: startDate,
+            end_date: endDate,
+            reason: document.getElementById("leaveReason").value.trim(),
+            status: "eegaa"
+        };
+
+        const { error } = await supabaseClient
+            .from("leaves")
+            .insert([record]);
+
+        if (error) throw error;
+
+        showMessage(
+            "Hayyamni kee gara HRtti milkaa'inaan ergameera.",
+            "green"
+        );
+
+        document.getElementById("leaveForm").reset();
+
+        await loadMyLeaves();
+
+    } catch (error) {
+
+        showMessage(
+            "Dogoggora: " + error.message,
+            "red"
+        );
+    }
+});
+
+async function loadMyLeaves() {
+
+    const container = document.getElementById("leaveList");
+
+    const { data: leaves, error } = await supabaseClient
+        .from("leaves")
+        .select("id, leave_type, start_date, end_date, reason, status, hr_feedback")
+        .eq("employee_id", currentEmployee.id)
+        .order("created_at", { ascending: false });
+
+    if (error) {
+        container.textContent = "Hayyama kee argachuun hin danda'amne: " + error.message;
+        return;
+    }
+
+    container.innerHTML = "";
+
+    if (!leaves || leaves.length === 0) {
+        container.textContent = "Ammaaf hayyama hin gaafanne.";
+        return;
+    }
+
+    leaves.forEach(leave => {
+
+        const card = document.createElement("div");
+        card.className = "leave-card";
+
+        const statusClass = {
+            "eegaa": "status-eegaa",
+            "raggaasifame": "status-raggaasifame",
+            "didee": "status-didee"
+        }[leave.status] || "";
+
+        const statusText = {
+            "eegaa": "Eegaa jira",
+            "raggaasifame": "Raggaasifame",
+            "didee": "Didee"
+        }[leave.status] || leave.status;
+
+        card.innerHTML = `
+            <p><strong>Gosa Hayyamaa:</strong> ${escapeHTML(leave.leave_type)}</p>
+            <p><strong>Guyyaa Jalqabaa:</strong> ${escapeHTML(formatDate(leave.start_date))}</p>
+            <p><strong>Guyyaa Xumuraa:</strong> ${escapeHTML(formatDate(leave.end_date))}</p>
+            <p><strong>Sababa:</strong> ${escapeHTML(leave.reason)}</p>
+            <p><strong>Haala Iyyataa:</strong>
+                <span class="status ${statusClass}">
+                    ${escapeHTML(statusText)}
+                </span>
+            </p>
+            <div class="feedback">
+                <strong>Deebii HR:</strong><br>
+                ${escapeHTML(leave.hr_feedback || "HR irraa deebiin hin dhufne.")}
+            </div>
+        `;
+
+        container.appendChild(card);
+    });
+}
+
+/* Jijjiirraa jecha darbii hojjetaa */
+document.getElementById("changePasswordForm")
+.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const currentPassword =
+        document.getElementById("currentPassword").value;
+
+    const newPassword =
+        document.getElementById("newPassword").value;
+
+    const confirmPassword =
+        document.getElementById("confirmPassword").value;
+
+    const message =
+        document.getElementById("passwordMessage");
+
+    message.style.color = "red";
+
+    if (!currentUser || !currentUser.email) {
+        message.textContent =
+            "Odeeffannoo account argachuun hin danda'amne. Irra deebi'ii seeni.";
+        return;
+    }
+
+    if (newPassword.length < 8) {
+        message.textContent =
+            "Jecha darbii haaraan yoo xiqqaate qubee 8 qabaachuu qaba.";
+        return;
+    }
+
+    if (newPassword !== confirmPassword) {
+        message.textContent =
+            "Jechi darbii haaraan fi irra deebiin galchite wal hin fakkaatan.";
+        return;
+    }
+
+    if (currentPassword === newPassword) {
+        message.textContent =
+            "Jecha darbii haaraan kan ammaa irraa adda ta'uu qaba.";
+        return;
+    }
+
+    message.style.color = "#075b36";
+    message.textContent = "Jijjiirraa jecha darbii raawwachaa jira...";
+
+    try {
+
+        /* Jecha darbii ammaa mirkaneessuu */
+        const { error: verifyError } =
+            await supabaseClient.auth.signInWithPassword({
+                email: currentUser.email,
+                password: currentPassword
+            });
+
+        if (verifyError) {
+            throw new Error("Jecha darbii ammaa sirrii miti.");
+        }
+
+        /* Jecha darbii haaraa galmeessuu */
+        const { error: updateError } =
+            await supabaseClient.auth.updateUser({
+                password: newPassword
+            });
+
+        if (updateError) {
+            throw updateError;
+        }
+
+        message.style.color = "green";
+        message.textContent =
+            "Jecha darbii kee milkaa'inaan jijjiirteetta!";
+
+        document.getElementById("changePasswordForm").reset();
+
+        document.querySelector(".password-box").open = false;
+
+    } catch (error) {
+
+        message.style.color = "red";
+        message.textContent =
+            "Jijjiirraan hin milkoofne: " + error.message;
+    }
+});
+
+document.getElementById("logoutButton")
+.addEventListener("click", async function() {
+
+    const { error } = await supabaseClient.auth.signOut();
+
+    if (error) {
+        showMessage("Ba'uun hin milkoofne: " + error.message, "red");
+        return;
+    }
+
+    location.href = "login.html";
+});
+
+initializePage();
+
+</script>
+
+</body>
+</html>
