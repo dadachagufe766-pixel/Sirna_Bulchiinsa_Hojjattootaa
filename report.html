@@ -301,7 +301,7 @@
 
     <div class="report-card">
 
-        <h3>Filannoo Gabaasaa</h3>
+        <h3>Gabaasaa ji'aa</h3>
 
         <div class="report-controls">
 
@@ -382,7 +382,6 @@
 <script src="ethiopian-calendar.js"></script>
 
 <script>
-
 let currentEmployees = [];
 
 function showMessage(message, color = "black") {
@@ -430,7 +429,6 @@ function getMonthRange(year, month) {
         nextMonthStart
     };
 }
-
 function getWeekdaysBetween(startDate, endDate) {
 
     const dates = new Set();
@@ -675,18 +673,23 @@ async function loadMonthlyReport() {
         );
 
         reportBody.innerHTML =
-            '<tr><td colspan="7">Gabaasa fe'uun hin danda'amne.</td></tr>';
+    "<tr><td colspan='7'>Gabaasa fe'uun hin danda'amne.</td></tr>";
 
     }
 }
 
+
 async function initializeReport() {
 
-    const allowed = await checkPermission();
-
-    if (!allowed) return;
+    const reportBody = document.getElementById("reportBody");
 
     try {
+
+        showMessage("Fuulli gabaasaa qophaa'aa jira...");
+
+        const allowed = await checkPermission();
+
+        if (!allowed) return;
 
         const today = new Date().toISOString().slice(0, 10);
         const ethiopianToday = gregorianToEthiopian(today);
@@ -701,11 +704,18 @@ async function initializeReport() {
 
     } catch (error) {
 
-        console.error(error);
-        showMessage("Guyyaa Itoophiyaa murteessuun hin danda'amne.", "red");
+        console.error("Initialize report error:", error);
+
+        showMessage(
+            "Dogoggora fuula gabaasaa: " +
+            (error.message || "Sababni isaa hin beekamne."),
+            "red"
+        );
+
+        reportBody.innerHTML =
+    "<tr><td colspan='7'>Gabaasa fe'uun hin danda'amne. Dogoggora ilaali.</td></tr>";
     }
 }
-
 initializeReport();
 
 </script>
